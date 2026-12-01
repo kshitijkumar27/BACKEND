@@ -9,1015 +9,1418 @@
 
 <style>
 :root{
-  --bg:#050816;
-  --bg2:#090d1c;
-  --card:rgba(15,23,42,.72);
-  --line:rgba(148,163,184,.15);
-  --text:#f8fafc;
-  --muted:#94a3b8;
-  --blue:#38bdf8;
-  --purple:#8b5cf6;
-  --green:#34d399;
+    --bg:#050816;
+    --card:#0d1425;
+    --card2:#111a2e;
+    --line:rgba(148,163,184,.15);
+    --text:#f8fafc;
+    --muted:#94a3b8;
+    --blue:#38bdf8;
+    --purple:#8b5cf6;
+    --green:#34d399;
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
 html{scroll-behavior:smooth}
 
 body{
-  font-family:Inter,Segoe UI,Arial,sans-serif;
-  background:
-    radial-gradient(circle at 15% 10%,rgba(56,189,248,.10),transparent 30%),
-    radial-gradient(circle at 85% 25%,rgba(139,92,246,.12),transparent 28%),
-    var(--bg);
-  color:var(--text);
-  overflow-x:hidden;
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%,rgba(56,189,248,.11),transparent 30%),
+        radial-gradient(circle at 90% 25%,rgba(139,92,246,.12),transparent 30%),
+        var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
 }
 
 body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  background-image:
-    linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
-  background-size:50px 50px;
-  mask-image:linear-gradient(to bottom,black,transparent 90%);
-  z-index:-1;
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+    background-size:50px 50px;
+    z-index:-1;
 }
 
 a{text-decoration:none;color:inherit}
-button{font:inherit}
-.container{width:min(1180px,91%);margin:auto}
-section{padding:105px 0}
 
-/* progress */
-.progress{
-  position:fixed;
-  top:0;left:0;
-  height:3px;
-  width:0;
-  z-index:9999;
-  background:linear-gradient(90deg,var(--blue),var(--purple));
+.container{
+    width:min(1180px,91%);
+    margin:auto;
 }
 
-/* nav */
+section{padding:100px 0}
+
+/* PROGRESS */
+
+#progress{
+    position:fixed;
+    top:0;
+    left:0;
+    width:0;
+    height:3px;
+    background:linear-gradient(90deg,var(--blue),var(--purple));
+    z-index:9999;
+}
+
+/* NAVBAR */
+
 nav{
-  position:fixed;
-  top:0;left:0;width:100%;
-  z-index:1000;
-  backdrop-filter:blur(18px);
-  background:rgba(5,8,22,.72);
-  border-bottom:1px solid var(--line);
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(5,8,22,.78);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--line);
 }
 
-.nav{
-  height:72px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+.navbar{
+    height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
 }
 
 .logo{
-  font-weight:900;
-  letter-spacing:2px;
-  font-size:20px;
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:2px;
 }
 
 .logo span{color:var(--blue)}
 
-.links{
-  display:flex;
-  align-items:center;
-  gap:28px;
-  list-style:none;
+.nav-links{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:27px;
 }
 
-.links a{
-  color:var(--muted);
-  font-size:14px;
-  transition:.25s;
+.nav-links a{
+    color:var(--muted);
+    font-size:14px;
+    transition:.25s;
 }
 
-.links a:hover{color:white}
+.nav-links a:hover{color:white}
 
-.github{
-  padding:10px 16px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  color:white!important;
-  background:rgba(255,255,255,.04);
+.github-button{
+    color:white!important;
+    border:1px solid var(--line);
+    padding:10px 15px;
+    border-radius:9px;
+    background:rgba(255,255,255,.04);
 }
 
 .menu{
-  display:none;
-  background:none;
-  border:0;
-  color:white;
-  font-size:25px;
-  cursor:pointer;
+    display:none;
+    background:none;
+    border:0;
+    color:white;
+    font-size:26px;
 }
 
-/* hero */
+/* HERO */
+
 .hero{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  position:relative;
-  padding-top:100px;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:100px;
 }
 
 .hero-grid{
-  display:grid;
-  grid-template-columns:1.35fr .65fr;
-  gap:65px;
-  align-items:center;
+    display:grid;
+    grid-template-columns:1.3fr .7fr;
+    gap:65px;
+    align-items:center;
 }
 
 .badge{
-  display:inline-flex;
-  gap:9px;
-  align-items:center;
-  color:#bae6fd;
-  border:1px solid rgba(56,189,248,.25);
-  background:rgba(56,189,248,.06);
-  padding:8px 14px;
-  border-radius:100px;
-  font-size:12px;
-  letter-spacing:.5px;
-  margin-bottom:28px;
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:8px 14px;
+    border:1px solid rgba(56,189,248,.25);
+    border-radius:100px;
+    color:#bae6fd;
+    background:rgba(56,189,248,.06);
+    font-size:12px;
+    margin-bottom:28px;
 }
 
-.pulse{
-  width:8px;height:8px;border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 14px var(--green);
+.dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 13px var(--green);
 }
 
 .hero h1{
-  font-size:clamp(72px,12vw,150px);
-  line-height:.8;
-  letter-spacing:-7px;
-  font-weight:950;
-  background:linear-gradient(135deg,#fff 25%,#7dd3fc 60%,#a78bfa);
-  color:transparent;
-  background-clip:text;
-  -webkit-background-clip:text;
+    font-size:clamp(75px,12vw,150px);
+    line-height:.82;
+    letter-spacing:-7px;
+    font-weight:950;
+    background:linear-gradient(135deg,#fff 25%,#7dd3fc 60%,#a78bfa);
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
 }
 
-.hero-sub{
-  margin-top:40px;
-  display:flex;
-  gap:45px;
-  flex-wrap:wrap;
+.student{
+    display:flex;
+    flex-wrap:wrap;
+    gap:45px;
+    margin-top:40px;
 }
 
-.hero-sub small{
-  display:block;
-  color:var(--muted);
-  margin-bottom:5px;
+.student small{
+    display:block;
+    color:var(--muted);
+    margin-bottom:5px;
 }
 
-.hero-sub strong{font-size:22px}
+.student strong{font-size:22px}
 
-.hero p{
-  color:var(--muted);
-  line-height:1.8;
-  max-width:680px;
-  margin-top:28px;
-  font-size:17px;
+.hero-text{
+    max-width:690px;
+    color:var(--muted);
+    line-height:1.8;
+    margin-top:27px;
+    font-size:17px;
 }
 
-.actions{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:32px;
+.buttons{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:32px;
 }
 
 .btn{
-  padding:13px 19px;
-  border-radius:10px;
-  font-weight:700;
-  font-size:14px;
-  transition:.3s;
-}
-
-.primary{
-  background:linear-gradient(135deg,#0284c7,#6d28d9);
-  box-shadow:0 10px 35px rgba(56,189,248,.14);
-}
-
-.secondary{
-  border:1px solid var(--line);
-  background:rgba(255,255,255,.035);
+    padding:13px 19px;
+    border-radius:10px;
+    font-size:14px;
+    font-weight:700;
+    transition:.3s;
 }
 
 .btn:hover{transform:translateY(-3px)}
 
-/* terminal */
+.primary{
+    background:linear-gradient(135deg,#0284c7,#6d28d9);
+}
+
+.secondary{
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.04);
+}
+
+/* TERMINAL */
+
 .terminal{
-  border:1px solid var(--line);
-  border-radius:18px;
-  overflow:hidden;
-  background:rgba(4,8,20,.85);
-  box-shadow:0 35px 80px rgba(0,0,0,.35);
-  transform:rotate(1deg);
+    border:1px solid var(--line);
+    background:rgba(4,8,20,.88);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 35px 80px rgba(0,0,0,.35);
 }
 
-.term-top{
-  padding:13px 16px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  gap:7px;
+.terminal-top{
+    padding:13px 16px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    gap:7px;
 }
 
-.term-dot{width:10px;height:10px;border-radius:50%;background:#334155}
-.term-body{
-  padding:25px;
-  font-family:Consolas,monospace;
-  font-size:13px;
-  line-height:2;
-  color:#94a3b8;
+.circle{
+    width:10px;
+    height:10px;
+    background:#334155;
+    border-radius:50%;
+}
+
+.terminal-body{
+    padding:25px;
+    font-family:Consolas,monospace;
+    font-size:13px;
+    line-height:2;
+    color:#94a3b8;
 }
 
 .blue{color:#7dd3fc}
 .green{color:#6ee7b7}
 .purple{color:#c4b5fd}
-.white{color:white}
 
-/* section titles */
-.eyebrow{
-  color:var(--blue);
-  font-size:11px;
-  letter-spacing:3px;
-  font-weight:800;
-  text-transform:uppercase;
-  margin-bottom:12px;
+/* TITLES */
+
+.label{
+    color:var(--blue);
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:11px;
+    font-weight:800;
+    margin-bottom:12px;
 }
 
 .title{
-  font-size:clamp(34px,5vw,55px);
-  letter-spacing:-2px;
+    font-size:clamp(34px,5vw,55px);
+    letter-spacing:-2px;
 }
 
-.desc{
-  max-width:720px;
-  color:var(--muted);
-  line-height:1.8;
-  margin:15px 0 45px;
+.description{
+    max-width:730px;
+    color:var(--muted);
+    line-height:1.8;
+    margin:15px 0 45px;
 }
 
-/* stats */
+/* STATS */
+
 .stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  border:1px solid var(--line);
-  border-radius:18px;
-  overflow:hidden;
-  background:rgba(15,23,42,.45);
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+    background:rgba(15,23,42,.5);
 }
 
 .stat{
-  padding:30px 15px;
-  text-align:center;
-  border-right:1px solid var(--line);
+    padding:29px;
+    text-align:center;
+    border-right:1px solid var(--line);
 }
 
-.stat:last-child{border-right:0}
+.stat:last-child{border:0}
+
 .stat strong{
-  font-size:36px;
-  background:linear-gradient(90deg,var(--blue),#a78bfa);
-  background-clip:text;
-  -webkit-background-clip:text;
-  color:transparent;
-}
-.stat span{
-  display:block;
-  color:var(--muted);
-  margin-top:5px;
-  font-size:13px;
+    font-size:35px;
+    color:var(--blue);
 }
 
-/* cards */
+.stat span{
+    display:block;
+    color:var(--muted);
+    font-size:13px;
+    margin-top:5px;
+}
+
+/* CARDS */
+
 .grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
 }
 
 .card{
-  position:relative;
-  overflow:hidden;
-  padding:27px;
-  border:1px solid var(--line);
-  border-radius:18px;
-  background:linear-gradient(145deg,rgba(15,23,42,.82),rgba(8,13,29,.75));
-  transition:.35s;
-}
-
-.card::after{
-  content:"";
-  position:absolute;
-  width:150px;height:150px;
-  right:-80px;top:-80px;
-  background:var(--blue);
-  filter:blur(80px);
-  opacity:0;
-  transition:.35s;
+    padding:27px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    background:linear-gradient(145deg,rgba(15,23,42,.82),rgba(8,13,29,.78));
+    transition:.35s;
 }
 
 .card:hover{
-  transform:translateY(-7px);
-  border-color:rgba(56,189,248,.38);
-  box-shadow:0 25px 60px rgba(0,0,0,.25);
+    transform:translateY(-7px);
+    border-color:rgba(56,189,248,.4);
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
 }
-
-.card:hover::after{opacity:.15}
 
 .icon{
-  width:47px;height:47px;
-  display:grid;place-items:center;
-  border-radius:12px;
-  background:rgba(56,189,248,.08);
-  border:1px solid rgba(56,189,248,.15);
-  font-size:21px;
-  margin-bottom:20px;
+    width:47px;
+    height:47px;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    background:rgba(56,189,248,.08);
+    border:1px solid rgba(56,189,248,.15);
+    font-size:21px;
+    margin-bottom:20px;
 }
 
-.card h3{font-size:19px;margin-bottom:10px}
+.card h3{margin-bottom:10px}
+
 .card p{
-  color:var(--muted);
-  font-size:13.5px;
-  line-height:1.7;
-  min-height:70px;
+    min-height:68px;
+    color:var(--muted);
+    line-height:1.7;
+    font-size:13.5px;
 }
 
 .tags{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  margin:18px 0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin:18px 0;
 }
 
 .tag{
-  font-size:10px;
-  padding:5px 8px;
-  border-radius:6px;
-  color:#bae6fd;
-  background:rgba(56,189,248,.07);
-  border:1px solid rgba(56,189,248,.10);
+    font-size:10px;
+    color:#bae6fd;
+    background:rgba(56,189,248,.07);
+    border:1px solid rgba(56,189,248,.1);
+    border-radius:6px;
+    padding:5px 8px;
 }
 
 .open{
-  color:var(--blue);
-  font-size:13px;
-  font-weight:700;
+    color:var(--blue);
+    font-size:13px;
+    font-weight:700;
 }
 
 .open:hover{color:white}
 
-/* lab timeline */
-.labs{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
+/* LABS */
+
+.lab-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
 }
 
 .lab{
-  display:flex;
-  gap:16px;
-  align-items:center;
-  padding:18px;
-  border:1px solid var(--line);
-  border-radius:13px;
-  background:rgba(15,23,42,.5);
-  transition:.3s;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:18px;
+    border:1px solid var(--line);
+    border-radius:13px;
+    background:rgba(15,23,42,.52);
+    transition:.3s;
 }
 
 .lab:hover{
-  transform:translateX(6px);
-  border-color:rgba(56,189,248,.4);
+    transform:translateX(6px);
+    border-color:rgba(56,189,248,.4);
 }
 
-.lab-no{
-  min-width:48px;height:48px;
-  display:grid;place-items:center;
-  border-radius:11px;
-  background:rgba(139,92,246,.10);
-  color:#c4b5fd;
-  font-weight:800;
-  font-size:12px;
+.lab-number{
+    min-width:50px;
+    height:48px;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    background:rgba(139,92,246,.1);
+    color:#c4b5fd;
+    font-size:11px;
+    font-weight:800;
 }
 
-.lab div:nth-child(2){flex:1}
-.lab strong{font-size:14px}
-.lab p{
-  color:var(--muted);
-  font-size:11px;
-  margin-top:4px;
+.lab-content{flex:1}
+
+.lab-content strong{
+    font-size:14px;
 }
+
+.lab-content p{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:4px;
+}
+
+.type{
+    font-size:9px;
+    margin-top:5px;
+    display:inline-block;
+    color:#6ee7b7;
+}
+
 .arrow{color:var(--blue)}
 
-/* tech */
+/* TECHNOLOGY */
+
 .tech-grid{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:12px;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:12px;
 }
 
 .tech{
-  padding:19px 10px;
-  text-align:center;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:rgba(15,23,42,.45);
-  color:#cbd5e1;
-  font-size:13px;
-  transition:.3s;
+    padding:18px 10px;
+    text-align:center;
+    border:1px solid var(--line);
+    border-radius:11px;
+    background:rgba(15,23,42,.48);
+    color:#cbd5e1;
+    font-size:13px;
+    transition:.3s;
 }
 
 .tech:hover{
-  color:white;
-  border-color:var(--blue);
-  transform:translateY(-4px);
+    transform:translateY(-4px);
+    border-color:var(--blue);
+    color:white;
 }
 
-/* about */
+/* ABOUT */
+
 .about{
-  border:1px solid var(--line);
-  border-radius:24px;
-  padding:50px;
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  gap:50px;
-  background:linear-gradient(135deg,rgba(15,23,42,.75),rgba(20,15,45,.5));
+    padding:48px;
+    border:1px solid var(--line);
+    border-radius:24px;
+    background:linear-gradient(135deg,rgba(15,23,42,.78),rgba(20,15,45,.5));
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:50px;
 }
 
 .about p{
-  color:var(--muted);
-  line-height:1.9;
+    color:var(--muted);
+    line-height:1.9;
 }
 
 .info{
-  border:1px solid var(--line);
-  background:rgba(0,0,0,.15);
-  border-radius:15px;
-  padding:22px;
+    padding:22px;
+    border:1px solid var(--line);
+    border-radius:15px;
+    background:rgba(0,0,0,.15);
 }
 
 .info-row{
-  padding:13px 0;
-  border-bottom:1px solid var(--line);
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
 }
+
 .info-row:last-child{border:0}
-.info small{display:block;color:#64748b;margin-bottom:4px}
 
-/* footer */
+.info-row small{
+    display:block;
+    color:#64748b;
+    margin-bottom:4px;
+}
+
+/* FOOTER */
+
 footer{
-  border-top:1px solid var(--line);
-  padding:35px 0;
-  color:#64748b;
+    border-top:1px solid var(--line);
+    padding:35px 0;
+    color:#64748b;
 }
 
-.foot{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+.footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 }
-.foot strong{color:white}
 
-/* reveal */
+.footer strong{color:white}
+
+/* ANIMATION */
+
 .reveal{
-  opacity:0;
-  transform:translateY(28px);
-  transition:.7s ease;
+    opacity:0;
+    transform:translateY(27px);
+    transition:.7s;
 }
-.reveal.show{opacity:1;transform:none}
 
-.top{
-  position:fixed;
-  bottom:25px;right:25px;
-  width:44px;height:44px;
-  border:0;border-radius:11px;
-  background:#0284c7;
-  color:white;
-  cursor:pointer;
-  opacity:0;
-  pointer-events:none;
-  transition:.3s;
-  z-index:500;
+.reveal.show{
+    opacity:1;
+    transform:none;
 }
-.top.visible{opacity:1;pointer-events:auto}
 
-/* responsive */
+#top{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:44px;
+    height:44px;
+    border:0;
+    border-radius:11px;
+    background:#0284c7;
+    color:white;
+    cursor:pointer;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+}
+
+#top.visible{
+    opacity:1;
+    pointer-events:auto;
+}
+
+/* MOBILE */
+
 @media(max-width:950px){
-  .hero-grid{grid-template-columns:1fr}
-  .terminal{display:none}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .tech-grid{grid-template-columns:repeat(3,1fr)}
-  .about{grid-template-columns:1fr}
+    .hero-grid{grid-template-columns:1fr}
+    .terminal{display:none}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .tech-grid{grid-template-columns:repeat(3,1fr)}
+    .about{grid-template-columns:1fr}
 }
 
 @media(max-width:680px){
-  section{padding:78px 0}
-  .menu{display:block}
-  .links{
-    display:none;
-    position:absolute;
-    top:72px;left:0;width:100%;
-    flex-direction:column;
-    align-items:flex-start;
-    padding:25px 5%;
-    background:#070b18;
-    border-bottom:1px solid var(--line);
-  }
-  .links.active{display:flex}
-  .hero h1{letter-spacing:-4px}
-  .grid,.labs{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(2){border-right:0}
-  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .tech-grid{grid-template-columns:repeat(2,1fr)}
-  .about{padding:28px}
-  .foot{flex-direction:column;gap:10px;text-align:center}
+    section{padding:75px 0}
+
+    .menu{display:block}
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:72px;
+        left:0;
+        width:100%;
+        padding:25px 5%;
+        background:#070b18;
+        flex-direction:column;
+        align-items:flex-start;
+        border-bottom:1px solid var(--line);
+    }
+
+    .nav-links.active{display:flex}
+
+    .hero h1{letter-spacing:-4px}
+
+    .grid,
+    .lab-grid{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .tech-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .about{padding:27px}
+
+    .footer{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="progress" id="progress"></div>
+<div id="progress"></div>
 
 <nav>
-  <div class="container nav">
-    <a href="#home" class="logo">BACK<span>END</span></a>
+<div class="container navbar">
 
-    <button class="menu" id="menu">☰</button>
+<a href="#home" class="logo">BACK<span>END</span></a>
 
-    <ul class="links" id="links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#assignments">Assignments</a></li>
-      <li><a href="#labs">Labs</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#stack">Stack</a></li>
-      <li>
-        <a class="github"
-           target="_blank"
-           href="https://github.com/kshitijkumar27/BACKEND">
-           GitHub ↗
-        </a>
-      </li>
-    </ul>
-  </div>
+<button class="menu" id="menu">☰</button>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#assignments">Assignments</a></li>
+<li><a href="#labs">Labs</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#stack">Stack</a></li>
+<li>
+<a class="github-button"
+target="_blank"
+href="https://github.com/kshitijkumar27/BACKEND">
+GitHub ↗
+</a>
+</li>
+</ul>
+
+</div>
 </nav>
 
+
 <!-- HERO -->
+
 <header class="hero" id="home">
-  <div class="container hero-grid">
+<div class="container hero-grid">
 
-    <div>
-      <div class="badge">
-        <span class="pulse"></span>
-        BACKEND COURSEWORK
-      </div>
+<div>
 
-      <h1>BACKEND</h1>
+<div class="badge">
+<span class="dot"></span>
+BACKEND COURSEWORK
+</div>
 
-      <div class="hero-sub">
-        <div>
-          <small>STUDENT</small>
-          <strong>Kshitij Kumar</strong>
-        </div>
+<h1>BACKEND</h1>
 
-        <div>
-          <small>SAP ID</small>
-          <strong>590011593</strong>
-        </div>
-      </div>
+<div class="student">
 
-      <p>
-        Assignments, laboratory experiments, APIs, databases,
-        server-side applications, Docker projects and backend concepts —
-        organized in one place.
-      </p>
+<div>
+<small>STUDENT</small>
+<strong>Kshitij Kumar</strong>
+</div>
 
-      <div class="actions">
-        <a href="#assignments" class="btn primary">Explore Work ↓</a>
-        <a target="_blank"
-           href="https://github.com/kshitijkumar27/BACKEND"
-           class="btn secondary">View Repository ↗</a>
-      </div>
-    </div>
+<div>
+<small>SAP ID</small>
+<strong>590011593</strong>
+</div>
 
-    <div class="terminal">
-      <div class="term-top">
-        <span class="term-dot"></span>
-        <span class="term-dot"></span>
-        <span class="term-dot"></span>
-      </div>
-      <div class="term-body">
-        <div><span class="purple">const</span> student = {</div>
-        <div>&nbsp;&nbsp;name: <span class="green">"Kshitij Kumar"</span>,</div>
-        <div>&nbsp;&nbsp;sap: <span class="blue">590011593</span>,</div>
-        <div>&nbsp;&nbsp;course: <span class="green">"BACKEND"</span>,</div>
-        <div>&nbsp;&nbsp;stack: [</div>
-        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="green">"Node.js"</span>,</div>
-        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="green">"Express"</span>,</div>
-        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="green">"MongoDB"</span>,</div>
-        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="green">"Django"</span>,</div>
-        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="green">"Docker"</span></div>
-        <div>&nbsp;&nbsp;]</div>
-        <div>};</div>
-        <br>
-        <div class="blue">&gt; status</div>
-        <div class="green">✓ Repository ready.</div>
-      </div>
-    </div>
+</div>
 
-  </div>
+<p class="hero-text">
+Assignments, laboratory experiments, APIs, databases,
+server-side applications, Docker projects and backend concepts —
+organized in one place.
+</p>
+
+<div class="buttons">
+
+<a href="#assignments" class="btn primary">
+Explore Work ↓
+</a>
+
+<a target="_blank"
+href="https://github.com/kshitijkumar27/BACKEND"
+class="btn secondary">
+View Repository ↗
+</a>
+
+</div>
+
+</div>
+
+
+<div class="terminal">
+
+<div class="terminal-top">
+<span class="circle"></span>
+<span class="circle"></span>
+<span class="circle"></span>
+</div>
+
+<div class="terminal-body">
+
+<div><span class="purple">const</span> student = {</div>
+
+<div>&nbsp;&nbsp;name:
+<span class="green">"Kshitij Kumar"</span>,
+</div>
+
+<div>&nbsp;&nbsp;sap:
+<span class="blue">590011593</span>,
+</div>
+
+<div>&nbsp;&nbsp;course:
+<span class="green">"BACKEND"</span>,
+</div>
+
+<div>&nbsp;&nbsp;stack: [</div>
+
+<div>&nbsp;&nbsp;&nbsp;
+<span class="green">"Node.js"</span>,
+<span class="green">"Express"</span>,
+</div>
+
+<div>&nbsp;&nbsp;&nbsp;
+<span class="green">"MongoDB"</span>,
+<span class="green">"Django"</span>,
+</div>
+
+<div>&nbsp;&nbsp;&nbsp;
+<span class="green">"Docker"</span>
+</div>
+
+<div>&nbsp;&nbsp;]</div>
+<div>};</div>
+
+<br>
+
+<div class="blue">&gt; status</div>
+<div class="green">✓ Repository ready.</div>
+
+</div>
+</div>
+
+</div>
 </header>
 
+
 <!-- STATS -->
+
 <section style="padding-top:0">
+
 <div class="container">
-  <div class="stats reveal">
-    <div class="stat"><strong>3</strong><span>Assignments</span></div>
-    <div class="stat"><strong>10+</strong><span>Lab Experiments</span></div>
-    <div class="stat"><strong>15+</strong><span>Technologies</span></div>
-    <div class="stat"><strong>100%</strong><span>Coursework</span></div>
-  </div>
+
+<div class="stats reveal">
+
+<div class="stat">
+<strong>3</strong>
+<span>Assignments</span>
+</div>
+
+<div class="stat">
+<strong>10+</strong>
+<span>Lab Experiments</span>
+</div>
+
+<div class="stat">
+<strong>15+</strong>
+<span>Technologies</span>
+</div>
+
+<div class="stat">
+<strong>1</strong>
+<span>Live Website</span>
+</div>
+
+</div>
+
 </div>
 </section>
+
 
 <!-- ASSIGNMENTS -->
+
 <section id="assignments">
+
 <div class="container">
 
-  <div class="eyebrow">01 / Assignments</div>
-  <h2 class="title">Featured Work.</h2>
-  <p class="desc">
-    Major assignments covering browser persistence, databases
-    and asynchronous microservices communication.
-  </p>
+<div class="label">01 / Assignments</div>
 
-  <div class="grid">
+<h2 class="title">Featured Work.</h2>
 
-    <article class="card reveal">
-      <div class="icon">📝</div>
-      <h3>Notes / Todo App</h3>
-      <p>
-        Frontend notes application supporting creation, editing,
-        deletion and persistent browser storage using localStorage.
-      </p>
-      <div class="tags">
-        <span class="tag">HTML</span>
-        <span class="tag">CSS</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">localStorage</span>
-      </div>
-      <a class="open" href="./assignments/assignment1/">Open Assignment →</a>
-    </article>
+<p class="description">
+Major assignments covering frontend persistence,
+databases and microservices communication.
+</p>
 
-    <article class="card reveal">
-      <div class="icon">🐘</div>
-      <h3>PostgreSQL</h3>
-      <p>
-        Relational database assignment covering PostgreSQL,
-        structured data and database operations.
-      </p>
-      <div class="tags">
-        <span class="tag">PostgreSQL</span>
-        <span class="tag">SQL</span>
-        <span class="tag">Database</span>
-      </div>
-      <a class="open" href="./assignments/assignment2/">Open Assignment →</a>
-    </article>
 
-    <article class="card reveal">
-      <div class="icon">⚡</div>
-      <h3>Microservices Messaging</h3>
-      <p>
-        Presentation exploring RabbitMQ, Kafka, asynchronous
-        messaging and eventual consistency.
-      </p>
-      <div class="tags">
-        <span class="tag">RabbitMQ</span>
-        <span class="tag">Kafka</span>
-        <span class="tag">Microservices</span>
-      </div>
-      <a class="open"
-         href="./assignments/backend_presentation_assignment3/">
-         Open Assignment →
-      </a>
-    </article>
+<div class="grid">
 
-  </div>
+<article class="card reveal">
+
+<div class="icon">📝</div>
+
+<h3>Notes / Todo App</h3>
+
+<p>
+Frontend Notes application with create, edit,
+delete and persistent browser storage.
+</p>
+
+<div class="tags">
+<span class="tag">HTML</span>
+<span class="tag">CSS</span>
+<span class="tag">JavaScript</span>
+<span class="tag">localStorage</span>
+</div>
+
+<a class="open"
+target="_blank"
+href="https://github.com/kshitijkumar27/BACKEND/tree/main/assignments/assignment1">
+Open Assignment →
+</a>
+
+</article>
+
+
+<article class="card reveal">
+
+<div class="icon">🐘</div>
+
+<h3>PostgreSQL</h3>
+
+<p>
+Database assignment demonstrating PostgreSQL,
+SQL and relational database operations.
+</p>
+
+<div class="tags">
+<span class="tag">PostgreSQL</span>
+<span class="tag">SQL</span>
+<span class="tag">Database</span>
+</div>
+
+<a class="open"
+target="_blank"
+href="https://github.com/kshitijkumar27/BACKEND/tree/main/assignments/assignment2">
+Open Assignment →
+</a>
+
+</article>
+
+
+<article class="card reveal">
+
+<div class="icon">⚡</div>
+
+<h3>Microservices Messaging</h3>
+
+<p>
+RabbitMQ, Kafka, asynchronous communication
+and eventual consistency.
+</p>
+
+<div class="tags">
+<span class="tag">RabbitMQ</span>
+<span class="tag">Kafka</span>
+<span class="tag">Microservices</span>
+</div>
+
+<a class="open"
+target="_blank"
+href="https://github.com/kshitijkumar27/BACKEND/tree/main/assignments/backend_presentation_assignment3">
+Open Assignment →
+</a>
+
+</article>
+
+</div>
+
 </div>
 </section>
+
 
 <!-- LABS -->
+
 <section id="labs">
+
 <div class="container">
 
-  <div class="eyebrow">02 / Laboratory</div>
-  <h2 class="title">Experiments.</h2>
+<div class="label">02 / Laboratory</div>
 
-  <p class="desc">
-    A progression from frontend foundations and modern JavaScript
-    to asynchronous communication, Node.js, databases and Django.
-  </p>
+<h2 class="title">Experiments.</h2>
 
-  <div class="labs">
+<p class="description">
+Static experiments open as live webpages.
+Server-side experiments open their complete source
+and documentation on GitHub.
+</p>
 
-    <a href="./LAB/LABexp1/" class="lab reveal">
-      <div class="lab-no">01</div>
-      <div><strong>Experiment 1</strong><p>Web development fundamentals</p></div>
-      <span class="arrow">→</span>
-    </a>
 
-    <a href="./LAB/LABexp2/" class="lab reveal">
-      <div class="lab-no">02</div>
-      <div><strong>CSS</strong><p>Inline · Internal · External · Layouts</p></div>
-      <span class="arrow">→</span>
-    </a>
+<div class="lab-grid">
 
-    <a href="./LAB/LABexp3/" class="lab reveal">
-      <div class="lab-no">03</div>
-      <div><strong>Responsive Web Design</strong><p>Flexbox · Grid · Media Queries</p></div>
-      <span class="arrow">→</span>
-    </a>
 
-    <a href="./LAB/LABexp4/" class="lab reveal">
-      <div class="lab-no">04</div>
-      <div><strong>Bootstrap & Tailwind</strong><p>Responsive CSS frameworks</p></div>
-      <span class="arrow">→</span>
-    </a>
+<!-- LAB 1 LIVE -->
 
-    <a href="./LAB/LABexp5/" class="lab reveal">
-      <div class="lab-no">05</div>
-      <div><strong>JavaScript</strong><p>Arrays · Objects · Functions</p></div>
-      <span class="arrow">→</span>
-    </a>
+<a href="./LAB/LABexp1/index.html"
+class="lab reveal">
 
-    <a href="./LAB/LABexp78/" class="lab reveal">
-      <div class="lab-no">07–08</div>
-      <div><strong>ES6 & DOM</strong><p>Events · Classes · Interactive Todo</p></div>
-      <span class="arrow">→</span>
-    </a>
+<div class="lab-number">01</div>
 
-    <a href="./LAB/Experiment09_11/" class="lab reveal">
-      <div class="lab-no">09–11</div>
-      <div><strong>AJAX & Data Exchange</strong><p>JSON · XML · Fetch · jQuery</p></div>
-      <span class="arrow">→</span>
-    </a>
+<div class="lab-content">
+<strong>Experiment 1</strong>
+<p>Web development fundamentals</p>
+<span class="type">● LIVE EXPERIMENT</span>
+</div>
 
-    <a href="./LAB/LABexp12a/" class="lab reveal">
-      <div class="lab-no">12</div>
-      <div><strong>Node.js & Express</strong><p>REST · HTTP · EJS</p></div>
-      <span class="arrow">→</span>
-    </a>
+<span class="arrow">→</span>
 
-    <a href="./LAB/LABexp13a/" class="lab reveal">
-      <div class="lab-no">13A</div>
-      <div><strong>Express + Mongoose</strong><p>MongoDB User Management</p></div>
-      <span class="arrow">→</span>
-    </a>
+</a>
 
-    <a href="./LAB/LABexp14/" class="lab reveal">
-      <div class="lab-no">14</div>
-      <div><strong>Backend & Database</strong><p>Database laboratory work</p></div>
-      <span class="arrow">→</span>
-    </a>
 
-    <a href="./LAB/labexp15/" class="lab reveal">
-      <div class="lab-no">15</div>
-      <div><strong>Django To-Do</strong><p>Python · SQLite · CRUD</p></div>
-      <span class="arrow">→</span>
-    </a>
+<!-- LAB 2 -->
 
-  </div>
+<a href="./LAB/LABexp2/index-external.html"
+class="lab reveal">
+
+<div class="lab-number">02</div>
+
+<div class="lab-content">
+<strong>Cascading Style Sheets</strong>
+<p>Inline · Internal · External · Layouts</p>
+<span class="type">● LIVE EXPERIMENT</span>
+</div>
+
+<span class="arrow">→</span>
+
+</a>
+
+
+<!-- LAB 3 -->
+
+<a href="./LAB/LABexp3/index.html"
+class="lab reveal">
+
+<div class="lab-number">03</div>
+
+<div class="lab-content">
+<strong>Responsive Web Design</strong>
+<p>Flexbox · Grid · Media Queries</p>
+<span class="type">● LIVE EXPERIMENT</span>
+</div>
+
+<span class="arrow">→</span>
+
+</a>
+
+
+<!-- LAB 4 -->
+
+<a href="./LAB/LABexp4/index.html"
+class="lab reveal">
+
+<div class="lab-number">04</div>
+
+<div class="lab-content">
+<strong>Bootstrap & Tailwind</strong>
+<p>Responsive CSS frameworks</p>
+<span class="type">● LIVE EXPERIMENT</span>
+</div>
+
+<span class="arrow">→</span>
+
+</a>
+
+
+<!-- LAB 5 -->
+
+<a href="./LAB/LABexp5/index.html"
+class="lab reveal">
+
+<div class="lab-number">05</div>
+
+<div class="lab-content">
+<strong>JavaScript</strong>
+<p>Arrays · Objects · Functions</p>
+<span class="type">● LIVE EXPERIMENT</span>
+</div>
+
+<span class="arrow">→</span>
+
+</a>
+
+
+<!-- LAB 7-8 -->
+
+<a href="./LAB/LABexp78/index.html"
+class="lab reveal">
+
+<div class="lab-number">07–08</div>
+
+<div class="lab-content">
+<strong>ES6 & DOM</strong>
+<p>Events · Classes · Interactive To-Do</p>
+<span class="type">● LIVE EXPERIMENT</span>
+</div>
+
+<span class="arrow">→</span>
+
+</a>
+
+
+<!-- LAB 9-11 -->
+
+<a href="./LAB/Experiment09_11/index.html"
+class="lab reveal">
+
+<div class="lab-number">09–11</div>
+
+<div class="lab-content">
+<strong>AJAX & Data Exchange</strong>
+<p>JSON · XML · Fetch · jQuery</p>
+<span class="type">● LIVE EXPERIMENT</span>
+</div>
+
+<span class="arrow">→</span>
+
+</a>
+
+
+<!-- LAB 12 GITHUB -->
+
+<a target="_blank"
+href="https://github.com/kshitijkumar27/BACKEND/tree/main/LAB/LABexp12a"
+class="lab reveal">
+
+<div class="lab-number">12</div>
+
+<div class="lab-content">
+<strong>Node.js, Express & EJS</strong>
+<p>REST · HTTP · Server-side JavaScript</p>
+<span class="type">◆ VIEW SOURCE ON GITHUB</span>
+</div>
+
+<span class="arrow">↗</span>
+
+</a>
+
+
+<!-- LAB 13A GITHUB -->
+
+<a target="_blank"
+href="https://github.com/kshitijkumar27/BACKEND/tree/main/LAB/LABexp13a/mongoose-demo"
+class="lab reveal">
+
+<div class="lab-number">13A</div>
+
+<div class="lab-content">
+<strong>Express + Mongoose</strong>
+<p>MongoDB User Management</p>
+<span class="type">◆ VIEW SOURCE ON GITHUB</span>
+</div>
+
+<span class="arrow">↗</span>
+
+</a>
+
+
+<!-- LAB 14 GITHUB -->
+
+<a target="_blank"
+href="https://github.com/kshitijkumar27/BACKEND/tree/main/LAB/LABexp14"
+class="lab reveal">
+
+<div class="lab-number">14</div>
+
+<div class="lab-content">
+<strong>Backend & Database</strong>
+<p>Database laboratory work</p>
+<span class="type">◆ VIEW SOURCE ON GITHUB</span>
+</div>
+
+<span class="arrow">↗</span>
+
+</a>
+
+
+<!-- LAB 15 GITHUB -->
+
+<a target="_blank"
+href="https://github.com/kshitijkumar27/BACKEND/tree/main/LAB/labexp15/django_todo_app"
+class="lab reveal">
+
+<div class="lab-number">15</div>
+
+<div class="lab-content">
+<strong>Django To-Do</strong>
+<p>Python · SQLite · CRUD</p>
+<span class="type">◆ VIEW SOURCE ON GITHUB</span>
+</div>
+
+<span class="arrow">↗</span>
+
+</a>
+
+
+</div>
 </div>
 </section>
+
 
 <!-- PROJECTS -->
+
 <section id="projects">
+
 <div class="container">
 
-  <div class="eyebrow">03 / Projects</div>
-  <h2 class="title">More Work.</h2>
-  <p class="desc">Additional projects, Docker work and course material.</p>
+<div class="label">03 / Projects</div>
 
-  <div class="grid">
+<h2 class="title">More Work.</h2>
 
-    <article class="card reveal">
-      <div class="icon">🐳</div>
-      <h3>Docker Notes App</h3>
-      <p>
-        Notes application containerized with Docker and configured
-        for persistent application data.
-      </p>
-      <div class="tags">
-        <span class="tag">Docker</span>
-        <span class="tag">Node.js</span>
-        <span class="tag">Persistence</span>
-      </div>
-      <a href="./notesDockerFinal/" class="open">Open Project →</a>
-    </article>
+<p class="description">
+Additional backend projects, Docker work and theory material.
+</p>
 
-    <article class="card reveal">
-      <div class="icon">🌐</div>
-      <h3>CMS Lab</h3>
-      <p>
-        Content management laboratory project containing backend
-        logic, templates and styling.
-      </p>
-      <div class="tags">
-        <span class="tag">Backend</span>
-        <span class="tag">Templates</span>
-        <span class="tag">Python</span>
-      </div>
-      <a href="./cms-lab/" class="open">Open CMS Lab →</a>
-    </article>
 
-    <article class="card reveal">
-      <div class="icon">📚</div>
-      <h3>Theory & Practice</h3>
-      <p>
-        Classroom programs, APIs, framework exercises, databases,
-        Docker practice and additional course material.
-      </p>
-      <div class="tags">
-        <span class="tag">Flask</span>
-        <span class="tag">Django</span>
-        <span class="tag">Docker</span>
-      </div>
-      <a href="./THEORY/" class="open">Explore Theory →</a>
-    </article>
+<div class="grid">
 
-  </div>
+
+<article class="card reveal">
+
+<div class="icon">🐳</div>
+
+<h3>Docker Notes App</h3>
+
+<p>
+Notes application containerized using Docker with
+persistent application data.
+</p>
+
+<div class="tags">
+<span class="tag">Docker</span>
+<span class="tag">Node.js</span>
+<span class="tag">Persistence</span>
+</div>
+
+<a target="_blank"
+href="https://github.com/kshitijkumar27/BACKEND/tree/main/notesDockerFinal"
+class="open">
+Open Project →
+</a>
+
+</article>
+
+
+<article class="card reveal">
+
+<div class="icon">🌐</div>
+
+<h3>CMS Lab</h3>
+
+<p>
+Content management laboratory project containing
+backend application logic and templates.
+</p>
+
+<div class="tags">
+<span class="tag">Python</span>
+<span class="tag">Backend</span>
+<span class="tag">Templates</span>
+</div>
+
+<a target="_blank"
+href="https://github.com/kshitijkumar27/BACKEND/tree/main/cms-lab"
+class="open">
+Open CMS Lab →
+</a>
+
+</article>
+
+
+<article class="card reveal">
+
+<div class="icon">📚</div>
+
+<h3>Theory & Practice</h3>
+
+<p>
+Classroom programs, APIs, frameworks, databases,
+Docker exercises and supporting material.
+</p>
+
+<div class="tags">
+<span class="tag">Flask</span>
+<span class="tag">Django</span>
+<span class="tag">Docker</span>
+</div>
+
+<a target="_blank"
+href="https://github.com/kshitijkumar27/BACKEND/tree/main/THEORY"
+class="open">
+Explore Theory →
+</a>
+
+</article>
+
+
+</div>
 </div>
 </section>
+
 
 <!-- STACK -->
+
 <section id="stack">
+
 <div class="container">
 
-  <div class="eyebrow">04 / Technology</div>
-  <h2 class="title">Technology Stack.</h2>
-  <p class="desc">Tools and technologies used throughout the repository.</p>
+<div class="label">04 / Technology</div>
 
-  <div class="tech-grid reveal">
-    <div class="tech">HTML5</div>
-    <div class="tech">CSS3</div>
-    <div class="tech">JavaScript</div>
-    <div class="tech">ES6</div>
-    <div class="tech">Tailwind CSS</div>
+<h2 class="title">Technology Stack.</h2>
 
-    <div class="tech">Node.js</div>
-    <div class="tech">Express.js</div>
-    <div class="tech">EJS</div>
-    <div class="tech">Python</div>
-    <div class="tech">Django</div>
+<p class="description">
+Technologies and tools used throughout the coursework.
+</p>
 
-    <div class="tech">Flask</div>
-    <div class="tech">MongoDB</div>
-    <div class="tech">Mongoose</div>
-    <div class="tech">PostgreSQL</div>
-    <div class="tech">SQLite</div>
+<div class="tech-grid reveal">
 
-    <div class="tech">AJAX</div>
-    <div class="tech">jQuery</div>
-    <div class="tech">REST APIs</div>
-    <div class="tech">Docker</div>
-    <div class="tech">Git & GitHub</div>
+<div class="tech">HTML5</div>
+<div class="tech">CSS3</div>
+<div class="tech">JavaScript</div>
+<div class="tech">ES6</div>
+<div class="tech">Tailwind CSS</div>
 
-    <div class="tech">RabbitMQ</div>
-    <div class="tech">Kafka</div>
-    <div class="tech">JSON</div>
-    <div class="tech">XML</div>
-    <div class="tech">Fetch API</div>
-  </div>
+<div class="tech">Node.js</div>
+<div class="tech">Express.js</div>
+<div class="tech">EJS</div>
+<div class="tech">Python</div>
+<div class="tech">Django</div>
+
+<div class="tech">Flask</div>
+<div class="tech">MongoDB</div>
+<div class="tech">Mongoose</div>
+<div class="tech">PostgreSQL</div>
+<div class="tech">SQLite</div>
+
+<div class="tech">AJAX</div>
+<div class="tech">jQuery</div>
+<div class="tech">REST APIs</div>
+<div class="tech">Docker</div>
+<div class="tech">Git & GitHub</div>
+
+<div class="tech">RabbitMQ</div>
+<div class="tech">Kafka</div>
+<div class="tech">JSON</div>
+<div class="tech">XML</div>
+<div class="tech">Fetch API</div>
+
+</div>
+
 </div>
 </section>
+
 
 <!-- ABOUT -->
+
 <section>
+
 <div class="container">
 
-  <div class="about reveal">
+<div class="about reveal">
 
-    <div>
-      <div class="eyebrow">05 / Repository</div>
-      <h2 class="title">Built Through Practice.</h2>
+<div>
 
-      <p style="margin-top:20px">
-        This repository documents my BACKEND coursework from frontend
-        foundations through JavaScript, APIs, Node.js, Express,
-        databases, Django, Docker and microservices concepts.
-      </p>
+<div class="label">05 / Repository</div>
 
-      <p style="margin-top:15px">
-        Each section links directly to its corresponding project or
-        laboratory folder so the implementation and documentation can
-        be explored from one page.
-      </p>
+<h2 class="title">Built Through Practice.</h2>
 
-      <div class="actions">
-        <a target="_blank"
-           href="https://github.com/kshitijkumar27/BACKEND"
-           class="btn primary">
-           Open GitHub Repository ↗
-        </a>
-      </div>
-    </div>
+<p style="margin-top:20px">
+This website organizes my BACKEND coursework from frontend
+foundations through JavaScript, APIs, Node.js, Express,
+databases, Django, Docker and microservices.
+</p>
 
-    <div class="info">
-      <div class="info-row">
-        <small>NAME</small>
-        <strong>Kshitij Kumar</strong>
-      </div>
+<p style="margin-top:15px">
+Static experiments can be viewed directly from this website,
+while server-side applications link to their complete source
+code and documentation on GitHub.
+</p>
 
-      <div class="info-row">
-        <small>SAP ID</small>
-        <strong>590011593</strong>
-      </div>
+<div class="buttons">
 
-      <div class="info-row">
-        <small>COURSEWORK</small>
-        <strong>BACKEND</strong>
-      </div>
+<a target="_blank"
+href="https://github.com/kshitijkumar27/BACKEND"
+class="btn primary">
+Open GitHub Repository ↗
+</a>
 
-      <div class="info-row">
-        <small>REPOSITORY</small>
-        <strong>kshitijkumar27/BACKEND</strong>
-      </div>
+</div>
 
-      <div class="info-row">
-        <small>STATUS</small>
-        <strong style="color:#6ee7b7">● Active</strong>
-      </div>
-    </div>
+</div>
 
-  </div>
+
+<div class="info">
+
+<div class="info-row">
+<small>NAME</small>
+<strong>Kshitij Kumar</strong>
+</div>
+
+<div class="info-row">
+<small>SAP ID</small>
+<strong>590011593</strong>
+</div>
+
+<div class="info-row">
+<small>COURSEWORK</small>
+<strong>BACKEND</strong>
+</div>
+
+<div class="info-row">
+<small>REPOSITORY</small>
+<strong>kshitijkumar27/BACKEND</strong>
+</div>
+
+<div class="info-row">
+<small>WEBSITE</small>
+<strong style="color:#6ee7b7">
+● LIVE
+</strong>
+</div>
+
+</div>
+
+</div>
+
 </div>
 </section>
 
-<footer>
-<div class="container foot">
-  <div>
-    <strong>BACKEND</strong><br>
-    Kshitij Kumar · 590011593
-  </div>
 
-  <div>Built with HTML · CSS · JavaScript</div>
+<footer>
+
+<div class="container footer">
+
+<div>
+<strong>BACKEND</strong><br>
+Kshitij Kumar · 590011593
 </div>
+
+<div>
+GitHub Pages · BACKEND
+</div>
+
+</div>
+
 </footer>
 
-<button class="top" id="top">↑</button>
+
+<button id="top">↑</button>
+
 
 <script>
+
 const menu = document.getElementById("menu");
-const links = document.getElementById("links");
+const navLinks = document.getElementById("navLinks");
 const progress = document.getElementById("progress");
 const topButton = document.getElementById("top");
 
 menu.addEventListener("click", () => {
-  links.classList.toggle("active");
+    navLinks.classList.toggle("active");
 });
 
-document.querySelectorAll(".links a").forEach(link => {
-  link.addEventListener("click", () => {
-    links.classList.remove("active");
-  });
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+    });
 });
 
 const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if(entry.isIntersecting){
-      entry.target.classList.add("show");
-    }
-  });
-},{threshold:.1});
 
-document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+
+    });
+
+},{
+    threshold:.1
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
 
 window.addEventListener("scroll", () => {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const percent = max > 0 ? (window.scrollY / max) * 100 : 0;
 
-  progress.style.width = percent + "%";
+    const max =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
 
-  if(window.scrollY > 500){
-    topButton.classList.add("visible");
-  }else{
-    topButton.classList.remove("visible");
-  }
+    const percentage =
+        max > 0 ? (window.scrollY / max) * 100 : 0;
+
+    progress.style.width = percentage + "%";
+
+    if(window.scrollY > 500){
+        topButton.classList.add("visible");
+    }else{
+        topButton.classList.remove("visible");
+    }
+
 });
 
 topButton.addEventListener("click", () => {
-  window.scrollTo({top:0,behavior:"smooth"});
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
 });
+
 </script>
 
 </body>
