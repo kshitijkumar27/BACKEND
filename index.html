@@ -11,13 +11,13 @@
 :root{
     --bg:#050816;
     --card:#0d1425;
-    --card2:#111a2e;
     --line:rgba(148,163,184,.15);
     --text:#f8fafc;
     --muted:#94a3b8;
     --blue:#38bdf8;
     --purple:#8b5cf6;
     --green:#34d399;
+    --orange:#f59e0b;
 }
 
 *{
@@ -50,7 +50,10 @@ body::before{
     z-index:-1;
 }
 
+body.modal-open{overflow:hidden}
+
 a{text-decoration:none;color:inherit}
+button{font:inherit}
 
 .container{
     width:min(1180px,91%);
@@ -59,7 +62,10 @@ a{text-decoration:none;color:inherit}
 
 section{padding:100px 0}
 
-/* PROGRESS */
+
+/* =========================
+   PROGRESS BAR
+========================= */
 
 #progress{
     position:fixed;
@@ -71,7 +77,10 @@ section{padding:100px 0}
     z-index:9999;
 }
 
-/* NAVBAR */
+
+/* =========================
+   NAVIGATION
+========================= */
 
 nav{
     position:fixed;
@@ -100,10 +109,10 @@ nav{
 .logo span{color:var(--blue)}
 
 .nav-links{
-    list-style:none;
     display:flex;
     align-items:center;
     gap:27px;
+    list-style:none;
 }
 
 .nav-links a{
@@ -115,10 +124,10 @@ nav{
 .nav-links a:hover{color:white}
 
 .github-button{
-    color:white!important;
-    border:1px solid var(--line);
     padding:10px 15px;
+    border:1px solid var(--line);
     border-radius:9px;
+    color:white!important;
     background:rgba(255,255,255,.04);
 }
 
@@ -128,9 +137,13 @@ nav{
     border:0;
     color:white;
     font-size:26px;
+    cursor:pointer;
 }
 
-/* HERO */
+
+/* =========================
+   HERO
+========================= */
 
 .hero{
     min-height:100vh;
@@ -214,20 +227,27 @@ nav{
     font-size:14px;
     font-weight:700;
     transition:.3s;
+    border:0;
+    cursor:pointer;
 }
 
 .btn:hover{transform:translateY(-3px)}
 
 .primary{
     background:linear-gradient(135deg,#0284c7,#6d28d9);
+    color:white;
 }
 
 .secondary{
     border:1px solid var(--line);
     background:rgba(255,255,255,.04);
+    color:white;
 }
 
-/* TERMINAL */
+
+/* =========================
+   TERMINAL
+========================= */
 
 .terminal{
     border:1px solid var(--line);
@@ -263,7 +283,10 @@ nav{
 .green{color:#6ee7b7}
 .purple{color:#c4b5fd}
 
-/* TITLES */
+
+/* =========================
+   SECTION HEADINGS
+========================= */
 
 .label{
     color:var(--blue);
@@ -286,7 +309,10 @@ nav{
     margin:15px 0 45px;
 }
 
-/* STATS */
+
+/* =========================
+   STATS
+========================= */
 
 .stats{
     display:grid;
@@ -317,7 +343,10 @@ nav{
     margin-top:5px;
 }
 
-/* CARDS */
+
+/* =========================
+   PROJECT CARDS
+========================= */
 
 .grid{
     display:grid;
@@ -329,7 +358,11 @@ nav{
     padding:27px;
     border:1px solid var(--line);
     border-radius:18px;
-    background:linear-gradient(145deg,rgba(15,23,42,.82),rgba(8,13,29,.78));
+    background:linear-gradient(
+        145deg,
+        rgba(15,23,42,.82),
+        rgba(8,13,29,.78)
+    );
     transition:.35s;
 }
 
@@ -384,7 +417,10 @@ nav{
 
 .open:hover{color:white}
 
-/* LABS */
+
+/* =========================
+   LABS
+========================= */
 
 .lab-grid{
     display:grid;
@@ -393,6 +429,7 @@ nav{
 }
 
 .lab{
+    width:100%;
     display:flex;
     align-items:center;
     gap:16px;
@@ -401,6 +438,13 @@ nav{
     border-radius:13px;
     background:rgba(15,23,42,.52);
     transition:.3s;
+    text-align:left;
+    color:white;
+}
+
+button.lab{
+    cursor:pointer;
+    font:inherit;
 }
 
 .lab:hover{
@@ -423,6 +467,7 @@ nav{
 .lab-content{flex:1}
 
 .lab-content strong{
+    display:block;
     font-size:14px;
 }
 
@@ -432,16 +477,26 @@ nav{
     margin-top:4px;
 }
 
-.type{
-    font-size:9px;
-    margin-top:5px;
+.lab-type{
     display:inline-block;
-    color:#6ee7b7;
+    margin-top:7px;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:.7px;
 }
 
-.arrow{color:var(--blue)}
+.live-type{color:var(--green)}
+.backend-type{color:#fbbf24}
 
-/* TECHNOLOGY */
+.arrow{
+    color:var(--blue);
+    font-size:18px;
+}
+
+
+/* =========================
+   TECHNOLOGY
+========================= */
 
 .tech-grid{
     display:grid;
@@ -466,13 +521,20 @@ nav{
     color:white;
 }
 
-/* ABOUT */
+
+/* =========================
+   ABOUT
+========================= */
 
 .about{
     padding:48px;
     border:1px solid var(--line);
     border-radius:24px;
-    background:linear-gradient(135deg,rgba(15,23,42,.78),rgba(20,15,45,.5));
+    background:linear-gradient(
+        135deg,
+        rgba(15,23,42,.78),
+        rgba(20,15,45,.5)
+    );
     display:grid;
     grid-template-columns:1.2fr .8fr;
     gap:50px;
@@ -503,7 +565,184 @@ nav{
     margin-bottom:4px;
 }
 
-/* FOOTER */
+
+/* =========================
+   BACKEND MODAL
+========================= */
+
+.modal-overlay{
+    position:fixed;
+    inset:0;
+    z-index:5000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+
+    background:rgba(2,6,23,.82);
+    backdrop-filter:blur(12px);
+
+    opacity:0;
+    visibility:hidden;
+    transition:.25s;
+}
+
+.modal-overlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.modal{
+    width:min(570px,100%);
+    background:
+        radial-gradient(circle at 100% 0,rgba(139,92,246,.16),transparent 35%),
+        #0b1120;
+
+    border:1px solid rgba(148,163,184,.2);
+    border-radius:22px;
+    padding:34px;
+    position:relative;
+
+    transform:translateY(20px) scale(.97);
+    transition:.3s;
+
+    box-shadow:0 40px 100px rgba(0,0,0,.55);
+}
+
+.modal-overlay.active .modal{
+    transform:none;
+}
+
+.modal-close{
+    position:absolute;
+    right:18px;
+    top:17px;
+    width:36px;
+    height:36px;
+    border-radius:9px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.04);
+    color:#94a3b8;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.modal-close:hover{
+    color:white;
+    border-color:#64748b;
+}
+
+.backend-icon{
+    width:60px;
+    height:60px;
+    display:grid;
+    place-items:center;
+    border-radius:15px;
+    font-size:28px;
+    margin-bottom:22px;
+
+    color:#fbbf24;
+    background:rgba(245,158,11,.09);
+    border:1px solid rgba(245,158,11,.2);
+}
+
+.modal-label{
+    color:#fbbf24;
+    font-size:10px;
+    letter-spacing:2px;
+    font-weight:900;
+    margin-bottom:9px;
+}
+
+.modal h2{
+    font-size:28px;
+    letter-spacing:-1px;
+    padding-right:30px;
+}
+
+.modal-description{
+    color:var(--muted);
+    line-height:1.75;
+    font-size:14px;
+    margin-top:15px;
+}
+
+.modal-note{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    margin-top:22px;
+    padding:15px;
+
+    background:rgba(56,189,248,.055);
+    border:1px solid rgba(56,189,248,.12);
+    border-radius:12px;
+}
+
+.modal-note span{
+    font-size:18px;
+}
+
+.modal-note p{
+    color:#cbd5e1;
+    font-size:12px;
+    line-height:1.65;
+}
+
+.modal-tech{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:20px;
+}
+
+.modal-tech span{
+    padding:6px 9px;
+    border-radius:6px;
+    font-size:10px;
+    color:#c4b5fd;
+    background:rgba(139,92,246,.08);
+    border:1px solid rgba(139,92,246,.15);
+}
+
+.modal-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:27px;
+}
+
+.github-source{
+    flex:1;
+    min-width:200px;
+    text-align:center;
+    padding:13px 18px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#0284c7,#6d28d9);
+    color:white;
+    font-size:13px;
+    font-weight:800;
+    transition:.3s;
+}
+
+.github-source:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 30px rgba(56,189,248,.15);
+}
+
+.close-secondary{
+    padding:13px 18px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.03);
+    color:#cbd5e1;
+    cursor:pointer;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
 
 footer{
     border-top:1px solid var(--line);
@@ -519,7 +758,10 @@ footer{
 
 .footer strong{color:white}
 
-/* ANIMATION */
+
+/* =========================
+   ANIMATION
+========================= */
 
 .reveal{
     opacity:0;
@@ -546,6 +788,7 @@ footer{
     opacity:0;
     pointer-events:none;
     transition:.3s;
+    z-index:900;
 }
 
 #top.visible{
@@ -553,17 +796,36 @@ footer{
     pointer-events:auto;
 }
 
-/* MOBILE */
+
+/* =========================
+   RESPONSIVE
+========================= */
 
 @media(max-width:950px){
-    .hero-grid{grid-template-columns:1fr}
-    .terminal{display:none}
-    .grid{grid-template-columns:repeat(2,1fr)}
-    .tech-grid{grid-template-columns:repeat(3,1fr)}
-    .about{grid-template-columns:1fr}
+
+    .hero-grid{
+        grid-template-columns:1fr;
+    }
+
+    .terminal{
+        display:none;
+    }
+
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .tech-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .about{
+        grid-template-columns:1fr;
+    }
 }
 
 @media(max-width:680px){
+
     section{padding:75px 0}
 
     .menu{display:block}
@@ -581,9 +843,13 @@ footer{
         border-bottom:1px solid var(--line);
     }
 
-    .nav-links.active{display:flex}
+    .nav-links.active{
+        display:flex;
+    }
 
-    .hero h1{letter-spacing:-4px}
+    .hero h1{
+        letter-spacing:-4px;
+    }
 
     .grid,
     .lab-grid{
@@ -594,64 +860,105 @@ footer{
         grid-template-columns:repeat(2,1fr);
     }
 
+    .stat:nth-child(2){
+        border-right:0;
+    }
+
+    .stat:nth-child(-n+2){
+        border-bottom:1px solid var(--line);
+    }
+
     .tech-grid{
         grid-template-columns:repeat(2,1fr);
     }
 
-    .about{padding:27px}
+    .about{
+        padding:27px;
+    }
 
     .footer{
         flex-direction:column;
         gap:10px;
         text-align:center;
     }
+
+    .modal{
+        padding:27px 22px;
+    }
+
+    .modal h2{
+        font-size:24px;
+    }
 }
 </style>
 </head>
+
 
 <body>
 
 <div id="progress"></div>
 
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
 <nav>
+
 <div class="container navbar">
 
-<a href="#home" class="logo">BACK<span>END</span></a>
+<a href="#home" class="logo">
+BACK<span>END</span>
+</a>
 
 <button class="menu" id="menu">☰</button>
 
 <ul class="nav-links" id="navLinks">
+
 <li><a href="#home">Home</a></li>
 <li><a href="#assignments">Assignments</a></li>
 <li><a href="#labs">Labs</a></li>
 <li><a href="#projects">Projects</a></li>
 <li><a href="#stack">Stack</a></li>
+
 <li>
-<a class="github-button"
+<a
+class="github-button"
 target="_blank"
 href="https://github.com/kshitijkumar27/BACKEND">
 GitHub ↗
 </a>
 </li>
+
 </ul>
 
 </div>
+
 </nav>
 
 
-<!-- HERO -->
+<!-- =========================
+     HERO
+========================= -->
 
 <header class="hero" id="home">
+
 <div class="container hero-grid">
+
 
 <div>
 
 <div class="badge">
+
 <span class="dot"></span>
+
 BACKEND COURSEWORK
+
 </div>
 
+
 <h1>BACKEND</h1>
+
 
 <div class="student">
 
@@ -667,85 +974,126 @@ BACKEND COURSEWORK
 
 </div>
 
+
 <p class="hero-text">
+
 Assignments, laboratory experiments, APIs, databases,
 server-side applications, Docker projects and backend concepts —
 organized in one place.
+
 </p>
+
 
 <div class="buttons">
 
-<a href="#assignments" class="btn primary">
+<a
+href="#assignments"
+class="btn primary">
+
 Explore Work ↓
+
 </a>
 
-<a target="_blank"
+
+<a
+target="_blank"
 href="https://github.com/kshitijkumar27/BACKEND"
 class="btn secondary">
+
 View Repository ↗
+
 </a>
 
 </div>
 
 </div>
 
+
+<!-- TERMINAL -->
 
 <div class="terminal">
 
 <div class="terminal-top">
+
 <span class="circle"></span>
 <span class="circle"></span>
 <span class="circle"></span>
+
 </div>
+
 
 <div class="terminal-body">
 
-<div><span class="purple">const</span> student = {</div>
+<div>
+<span class="purple">const</span> student = {
+</div>
 
-<div>&nbsp;&nbsp;name:
+<div>
+&nbsp;&nbsp;name:
 <span class="green">"Kshitij Kumar"</span>,
 </div>
 
-<div>&nbsp;&nbsp;sap:
+<div>
+&nbsp;&nbsp;sap:
 <span class="blue">590011593</span>,
 </div>
 
-<div>&nbsp;&nbsp;course:
+<div>
+&nbsp;&nbsp;course:
 <span class="green">"BACKEND"</span>,
 </div>
 
 <div>&nbsp;&nbsp;stack: [</div>
 
-<div>&nbsp;&nbsp;&nbsp;
+<div>
+&nbsp;&nbsp;&nbsp;&nbsp;
 <span class="green">"Node.js"</span>,
+</div>
+
+<div>
+&nbsp;&nbsp;&nbsp;&nbsp;
 <span class="green">"Express"</span>,
 </div>
 
-<div>&nbsp;&nbsp;&nbsp;
+<div>
+&nbsp;&nbsp;&nbsp;&nbsp;
 <span class="green">"MongoDB"</span>,
+</div>
+
+<div>
+&nbsp;&nbsp;&nbsp;&nbsp;
 <span class="green">"Django"</span>,
 </div>
 
-<div>&nbsp;&nbsp;&nbsp;
+<div>
+&nbsp;&nbsp;&nbsp;&nbsp;
 <span class="green">"Docker"</span>
 </div>
 
 <div>&nbsp;&nbsp;]</div>
+
 <div>};</div>
 
 <br>
 
 <div class="blue">&gt; status</div>
-<div class="green">✓ Repository ready.</div>
+
+<div class="green">
+✓ Repository ready.
+</div>
 
 </div>
+
 </div>
 
 </div>
+
 </header>
 
 
-<!-- STATS -->
+<!-- =========================
+     STATS
+========================= -->
 
 <section style="padding-top:0">
 
@@ -776,26 +1124,38 @@ View Repository ↗
 </div>
 
 </div>
+
 </section>
 
 
-<!-- ASSIGNMENTS -->
+<!-- =========================
+     ASSIGNMENTS
+========================= -->
 
 <section id="assignments">
 
 <div class="container">
 
-<div class="label">01 / Assignments</div>
+<div class="label">
+01 / Assignments
+</div>
 
-<h2 class="title">Featured Work.</h2>
+<h2 class="title">
+Featured Work.
+</h2>
 
 <p class="description">
+
 Major assignments covering frontend persistence,
 databases and microservices communication.
+
 </p>
 
 
 <div class="grid">
+
+
+<!-- ASSIGNMENT 1 -->
 
 <article class="card reveal">
 
@@ -804,25 +1164,34 @@ databases and microservices communication.
 <h3>Notes / Todo App</h3>
 
 <p>
-Frontend Notes application with create, edit,
-delete and persistent browser storage.
+
+Frontend Notes application supporting creation,
+editing, deletion and persistent browser storage.
+
 </p>
 
 <div class="tags">
+
 <span class="tag">HTML</span>
 <span class="tag">CSS</span>
 <span class="tag">JavaScript</span>
 <span class="tag">localStorage</span>
+
 </div>
 
-<a class="open"
+<a
+class="open"
 target="_blank"
 href="https://github.com/kshitijkumar27/BACKEND/tree/main/assignments/assignment1">
+
 Open Assignment →
+
 </a>
 
 </article>
 
+
+<!-- ASSIGNMENT 2 -->
 
 <article class="card reveal">
 
@@ -831,24 +1200,33 @@ Open Assignment →
 <h3>PostgreSQL</h3>
 
 <p>
-Database assignment demonstrating PostgreSQL,
-SQL and relational database operations.
+
+Relational database assignment demonstrating PostgreSQL,
+SQL and database operations.
+
 </p>
 
 <div class="tags">
+
 <span class="tag">PostgreSQL</span>
 <span class="tag">SQL</span>
 <span class="tag">Database</span>
+
 </div>
 
-<a class="open"
+<a
+class="open"
 target="_blank"
 href="https://github.com/kshitijkumar27/BACKEND/tree/main/assignments/assignment2">
+
 Open Assignment →
+
 </a>
 
 </article>
 
+
+<!-- ASSIGNMENT 3 -->
 
 <article class="card reveal">
 
@@ -857,61 +1235,89 @@ Open Assignment →
 <h3>Microservices Messaging</h3>
 
 <p>
-RabbitMQ, Kafka, asynchronous communication
-and eventual consistency.
+
+Presentation covering RabbitMQ, Kafka,
+asynchronous communication and eventual consistency.
+
 </p>
 
 <div class="tags">
+
 <span class="tag">RabbitMQ</span>
 <span class="tag">Kafka</span>
 <span class="tag">Microservices</span>
+
 </div>
 
-<a class="open"
+<a
+class="open"
 target="_blank"
 href="https://github.com/kshitijkumar27/BACKEND/tree/main/assignments/backend_presentation_assignment3">
+
 Open Assignment →
+
 </a>
 
 </article>
 
+
 </div>
 
 </div>
+
 </section>
 
 
-<!-- LABS -->
+<!-- =========================
+     LABS
+========================= -->
 
 <section id="labs">
 
 <div class="container">
 
-<div class="label">02 / Laboratory</div>
+<div class="label">
+02 / Laboratory
+</div>
 
-<h2 class="title">Experiments.</h2>
+<h2 class="title">
+Experiments.
+</h2>
 
 <p class="description">
-Static experiments open as live webpages.
-Server-side experiments open their complete source
-and documentation on GitHub.
+
+Frontend experiments can be opened directly as live webpages.
+Backend experiments require a server, so they provide direct
+access to their source code and documentation on GitHub.
+
 </p>
 
 
 <div class="lab-grid">
 
 
-<!-- LAB 1 LIVE -->
+<!-- EXP 1 -->
 
-<a href="./LAB/LABexp1/index.html"
+<a
+href="./LAB/LABexp1/index.html"
 class="lab reveal">
 
-<div class="lab-number">01</div>
+<div class="lab-number">
+01
+</div>
 
 <div class="lab-content">
+
 <strong>Experiment 1</strong>
-<p>Web development fundamentals</p>
-<span class="type">● LIVE EXPERIMENT</span>
+
+<p>
+Web development fundamentals
+</p>
+
+<span class="lab-type live-type">
+● LIVE EXPERIMENT
+</span>
+
 </div>
 
 <span class="arrow">→</span>
@@ -919,17 +1325,28 @@ class="lab reveal">
 </a>
 
 
-<!-- LAB 2 -->
+<!-- EXP 2 -->
 
-<a href="./LAB/LABexp2/index-external.html"
+<a
+href="./LAB/LABexp2/index-external.html"
 class="lab reveal">
 
-<div class="lab-number">02</div>
+<div class="lab-number">
+02
+</div>
 
 <div class="lab-content">
+
 <strong>Cascading Style Sheets</strong>
-<p>Inline · Internal · External · Layouts</p>
-<span class="type">● LIVE EXPERIMENT</span>
+
+<p>
+Inline · Internal · External · Layouts
+</p>
+
+<span class="lab-type live-type">
+● LIVE EXPERIMENT
+</span>
+
 </div>
 
 <span class="arrow">→</span>
@@ -937,17 +1354,28 @@ class="lab reveal">
 </a>
 
 
-<!-- LAB 3 -->
+<!-- EXP 3 -->
 
-<a href="./LAB/LABexp3/index.html"
+<a
+href="./LAB/LABexp3/index.html"
 class="lab reveal">
 
-<div class="lab-number">03</div>
+<div class="lab-number">
+03
+</div>
 
 <div class="lab-content">
+
 <strong>Responsive Web Design</strong>
-<p>Flexbox · Grid · Media Queries</p>
-<span class="type">● LIVE EXPERIMENT</span>
+
+<p>
+Flexbox · Grid · Media Queries
+</p>
+
+<span class="lab-type live-type">
+● LIVE EXPERIMENT
+</span>
+
 </div>
 
 <span class="arrow">→</span>
@@ -955,17 +1383,28 @@ class="lab reveal">
 </a>
 
 
-<!-- LAB 4 -->
+<!-- EXP 4 -->
 
-<a href="./LAB/LABexp4/index.html"
+<a
+href="./LAB/LABexp4/index.html"
 class="lab reveal">
 
-<div class="lab-number">04</div>
+<div class="lab-number">
+04
+</div>
 
 <div class="lab-content">
+
 <strong>Bootstrap & Tailwind</strong>
-<p>Responsive CSS frameworks</p>
-<span class="type">● LIVE EXPERIMENT</span>
+
+<p>
+Responsive CSS frameworks
+</p>
+
+<span class="lab-type live-type">
+● LIVE EXPERIMENT
+</span>
+
 </div>
 
 <span class="arrow">→</span>
@@ -973,17 +1412,28 @@ class="lab reveal">
 </a>
 
 
-<!-- LAB 5 -->
+<!-- EXP 5 -->
 
-<a href="./LAB/LABexp5/index.html"
+<a
+href="./LAB/LABexp5/index.html"
 class="lab reveal">
 
-<div class="lab-number">05</div>
+<div class="lab-number">
+05
+</div>
 
 <div class="lab-content">
+
 <strong>JavaScript</strong>
-<p>Arrays · Objects · Functions</p>
-<span class="type">● LIVE EXPERIMENT</span>
+
+<p>
+Arrays · Objects · Functions
+</p>
+
+<span class="lab-type live-type">
+● LIVE EXPERIMENT
+</span>
+
 </div>
 
 <span class="arrow">→</span>
@@ -991,17 +1441,28 @@ class="lab reveal">
 </a>
 
 
-<!-- LAB 7-8 -->
+<!-- EXP 7 + 8 -->
 
-<a href="./LAB/LABexp78/index.html"
+<a
+href="./LAB/LABexp78/index.html"
 class="lab reveal">
 
-<div class="lab-number">07–08</div>
+<div class="lab-number">
+07–08
+</div>
 
 <div class="lab-content">
-<strong>ES6 & DOM</strong>
-<p>Events · Classes · Interactive To-Do</p>
-<span class="type">● LIVE EXPERIMENT</span>
+
+<strong>ES6, DOM & Events</strong>
+
+<p>
+Classes · Events · Interactive To-Do
+</p>
+
+<span class="lab-type live-type">
+● LIVE EXPERIMENT
+</span>
+
 </div>
 
 <span class="arrow">→</span>
@@ -1009,17 +1470,28 @@ class="lab reveal">
 </a>
 
 
-<!-- LAB 9-11 -->
+<!-- EXP 9-11 -->
 
-<a href="./LAB/Experiment09_11/index.html"
+<a
+href="./LAB/Experiment09_11/index.html"
 class="lab reveal">
 
-<div class="lab-number">09–11</div>
+<div class="lab-number">
+09–11
+</div>
 
 <div class="lab-content">
+
 <strong>AJAX & Data Exchange</strong>
-<p>JSON · XML · Fetch · jQuery</p>
-<span class="type">● LIVE EXPERIMENT</span>
+
+<p>
+JSON · XML · Fetch · jQuery
+</p>
+
+<span class="lab-type live-type">
+● LIVE EXPERIMENT
+</span>
+
 </div>
 
 <span class="arrow">→</span>
@@ -1027,104 +1499,176 @@ class="lab reveal">
 </a>
 
 
-<!-- LAB 12 GITHUB -->
+<!-- =========================
+     BACKEND EXPERIMENT 12
+========================= -->
 
-<a target="_blank"
-href="https://github.com/kshitijkumar27/BACKEND/tree/main/LAB/LABexp12a"
-class="lab reveal">
+<button
+class="lab reveal backend-lab"
+data-title="Experiment 12 — Node.js, Express.js & EJS"
+data-description="This experiment is a server-side Node.js and Express application. GitHub Pages can only host static HTML, CSS and JavaScript files, so the Express server cannot run directly from this portfolio."
+data-tech="Node.js,Express.js,EJS,REST API"
+data-github="https://github.com/kshitijkumar27/BACKEND/tree/main/LAB/LABexp12a">
 
-<div class="lab-number">12</div>
+<div class="lab-number">
+12
+</div>
 
 <div class="lab-content">
+
 <strong>Node.js, Express & EJS</strong>
-<p>REST · HTTP · Server-side JavaScript</p>
-<span class="type">◆ VIEW SOURCE ON GITHUB</span>
+
+<p>
+REST · HTTP · Server-side JavaScript
+</p>
+
+<span class="lab-type backend-type">
+◆ BACKEND APPLICATION
+</span>
+
 </div>
 
 <span class="arrow">↗</span>
 
-</a>
+</button>
 
 
-<!-- LAB 13A GITHUB -->
+<!-- =========================
+     BACKEND EXPERIMENT 13A
+========================= -->
 
-<a target="_blank"
-href="https://github.com/kshitijkumar27/BACKEND/tree/main/LAB/LABexp13a/mongoose-demo"
-class="lab reveal">
+<button
+class="lab reveal backend-lab"
+data-title="Experiment 13A — Express + Mongoose"
+data-description="This experiment uses an Express server with MongoDB and Mongoose. It requires Node.js and a MongoDB service, so it cannot execute directly on GitHub Pages."
+data-tech="Node.js,Express.js,MongoDB,Mongoose"
+data-github="https://github.com/kshitijkumar27/BACKEND/tree/main/LAB/LABexp13a/mongoose-demo">
 
-<div class="lab-number">13A</div>
+<div class="lab-number">
+13A
+</div>
 
 <div class="lab-content">
+
 <strong>Express + Mongoose</strong>
-<p>MongoDB User Management</p>
-<span class="type">◆ VIEW SOURCE ON GITHUB</span>
+
+<p>
+MongoDB User Management
+</p>
+
+<span class="lab-type backend-type">
+◆ BACKEND APPLICATION
+</span>
+
 </div>
 
 <span class="arrow">↗</span>
 
-</a>
+</button>
 
 
-<!-- LAB 14 GITHUB -->
+<!-- =========================
+     BACKEND EXPERIMENT 14
+========================= -->
 
-<a target="_blank"
-href="https://github.com/kshitijkumar27/BACKEND/tree/main/LAB/LABexp14"
-class="lab reveal">
+<button
+class="lab reveal backend-lab"
+data-title="Experiment 14 — Database Development"
+data-description="This experiment contains backend and database work. Database services cannot execute directly through GitHub Pages, but the complete implementation and documentation are available in the repository."
+data-tech="MongoDB,PostgreSQL,Database"
+data-github="https://github.com/kshitijkumar27/BACKEND/tree/main/LAB/LABexp14">
 
-<div class="lab-number">14</div>
+<div class="lab-number">
+14
+</div>
 
 <div class="lab-content">
+
 <strong>Backend & Database</strong>
-<p>Database laboratory work</p>
-<span class="type">◆ VIEW SOURCE ON GITHUB</span>
+
+<p>
+MongoDB · PostgreSQL
+</p>
+
+<span class="lab-type backend-type">
+◆ BACKEND / DATABASE
+</span>
+
 </div>
 
 <span class="arrow">↗</span>
 
-</a>
+</button>
 
 
-<!-- LAB 15 GITHUB -->
+<!-- =========================
+     BACKEND EXPERIMENT 15
+========================= -->
 
-<a target="_blank"
-href="https://github.com/kshitijkumar27/BACKEND/tree/main/LAB/labexp15/django_todo_app"
-class="lab reveal">
+<button
+class="lab reveal backend-lab"
+data-title="Experiment 15 — Django To-Do Application"
+data-description="This is a Django server-side application using Python and SQLite. Django requires a running Python server and therefore cannot execute directly on GitHub Pages."
+data-tech="Python,Django,SQLite,CRUD"
+data-github="https://github.com/kshitijkumar27/BACKEND/tree/main/LAB/labexp15/django_todo_app">
 
-<div class="lab-number">15</div>
+<div class="lab-number">
+15
+</div>
 
 <div class="lab-content">
+
 <strong>Django To-Do</strong>
-<p>Python · SQLite · CRUD</p>
-<span class="type">◆ VIEW SOURCE ON GITHUB</span>
+
+<p>
+Python · SQLite · CRUD
+</p>
+
+<span class="lab-type backend-type">
+◆ BACKEND APPLICATION
+</span>
+
 </div>
 
 <span class="arrow">↗</span>
 
-</a>
+</button>
 
 
 </div>
+
 </div>
+
 </section>
 
 
-<!-- PROJECTS -->
+<!-- =========================
+     PROJECTS
+========================= -->
 
 <section id="projects">
 
 <div class="container">
 
-<div class="label">03 / Projects</div>
+<div class="label">
+03 / Projects
+</div>
 
-<h2 class="title">More Work.</h2>
+<h2 class="title">
+More Work.
+</h2>
 
 <p class="description">
+
 Additional backend projects, Docker work and theory material.
+
 </p>
 
 
 <div class="grid">
 
+
+<!-- DOCKER -->
 
 <article class="card reveal">
 
@@ -1133,24 +1677,33 @@ Additional backend projects, Docker work and theory material.
 <h3>Docker Notes App</h3>
 
 <p>
+
 Notes application containerized using Docker with
 persistent application data.
+
 </p>
 
 <div class="tags">
+
 <span class="tag">Docker</span>
 <span class="tag">Node.js</span>
 <span class="tag">Persistence</span>
+
 </div>
 
-<a target="_blank"
+<a
+target="_blank"
 href="https://github.com/kshitijkumar27/BACKEND/tree/main/notesDockerFinal"
 class="open">
+
 Open Project →
+
 </a>
 
 </article>
 
+
+<!-- CMS -->
 
 <article class="card reveal">
 
@@ -1159,24 +1712,33 @@ Open Project →
 <h3>CMS Lab</h3>
 
 <p>
-Content management laboratory project containing
-backend application logic and templates.
+
+Content Management System laboratory project containing
+backend application logic, templates and styling.
+
 </p>
 
 <div class="tags">
+
 <span class="tag">Python</span>
 <span class="tag">Backend</span>
 <span class="tag">Templates</span>
+
 </div>
 
-<a target="_blank"
+<a
+target="_blank"
 href="https://github.com/kshitijkumar27/BACKEND/tree/main/cms-lab"
 class="open">
+
 Open CMS Lab →
+
 </a>
 
 </article>
 
+
+<!-- THEORY -->
 
 <article class="card reveal">
 
@@ -1185,43 +1747,61 @@ Open CMS Lab →
 <h3>Theory & Practice</h3>
 
 <p>
-Classroom programs, APIs, frameworks, databases,
-Docker exercises and supporting material.
+
+Classroom programs, APIs, framework exercises,
+databases, Docker practice and additional material.
+
 </p>
 
 <div class="tags">
+
 <span class="tag">Flask</span>
 <span class="tag">Django</span>
 <span class="tag">Docker</span>
+
 </div>
 
-<a target="_blank"
+<a
+target="_blank"
 href="https://github.com/kshitijkumar27/BACKEND/tree/main/THEORY"
 class="open">
+
 Explore Theory →
+
 </a>
 
 </article>
 
 
 </div>
+
 </div>
+
 </section>
 
 
-<!-- STACK -->
+<!-- =========================
+     TECHNOLOGY STACK
+========================= -->
 
 <section id="stack">
 
 <div class="container">
 
-<div class="label">04 / Technology</div>
+<div class="label">
+04 / Technology
+</div>
 
-<h2 class="title">Technology Stack.</h2>
+<h2 class="title">
+Technology Stack.
+</h2>
 
 <p class="description">
+
 Technologies and tools used throughout the coursework.
+
 </p>
+
 
 <div class="tech-grid reveal">
 
@@ -1258,10 +1838,13 @@ Technologies and tools used throughout the coursework.
 </div>
 
 </div>
+
 </section>
 
 
-<!-- ABOUT -->
+<!-- =========================
+     ABOUT
+========================= -->
 
 <section>
 
@@ -1269,30 +1852,44 @@ Technologies and tools used throughout the coursework.
 
 <div class="about reveal">
 
+
 <div>
 
-<div class="label">05 / Repository</div>
+<div class="label">
+05 / Repository
+</div>
 
-<h2 class="title">Built Through Practice.</h2>
+<h2 class="title">
+Built Through Practice.
+</h2>
 
 <p style="margin-top:20px">
+
 This website organizes my BACKEND coursework from frontend
 foundations through JavaScript, APIs, Node.js, Express,
 databases, Django, Docker and microservices.
+
 </p>
 
 <p style="margin-top:15px">
-Static experiments can be viewed directly from this website,
-while server-side applications link to their complete source
-code and documentation on GitHub.
+
+Frontend experiments can run directly through GitHub Pages.
+Server-side experiments require backend services, so their
+complete source code and documentation are provided through
+GitHub.
+
 </p>
+
 
 <div class="buttons">
 
-<a target="_blank"
+<a
+target="_blank"
 href="https://github.com/kshitijkumar27/BACKEND"
 class="btn primary">
+
 Open GitHub Repository ↗
+
 </a>
 
 </div>
@@ -1303,51 +1900,94 @@ Open GitHub Repository ↗
 <div class="info">
 
 <div class="info-row">
+
 <small>NAME</small>
-<strong>Kshitij Kumar</strong>
+
+<strong>
+Kshitij Kumar
+</strong>
+
 </div>
 
+
 <div class="info-row">
+
 <small>SAP ID</small>
-<strong>590011593</strong>
+
+<strong>
+590011593
+</strong>
+
 </div>
 
+
 <div class="info-row">
+
 <small>COURSEWORK</small>
-<strong>BACKEND</strong>
+
+<strong>
+BACKEND
+</strong>
+
 </div>
 
+
 <div class="info-row">
+
 <small>REPOSITORY</small>
-<strong>kshitijkumar27/BACKEND</strong>
+
+<strong>
+kshitijkumar27/BACKEND
+</strong>
+
 </div>
 
+
 <div class="info-row">
+
 <small>WEBSITE</small>
+
 <strong style="color:#6ee7b7">
 ● LIVE
 </strong>
-</div>
 
 </div>
 
 </div>
 
+
 </div>
+
+</div>
+
 </section>
 
+
+<!-- =========================
+     FOOTER
+========================= -->
 
 <footer>
 
 <div class="container footer">
 
 <div>
-<strong>BACKEND</strong><br>
+
+<strong>
+BACKEND
+</strong>
+
+<br>
+
 Kshitij Kumar · 590011593
+
 </div>
 
+
 <div>
+
 GitHub Pages · BACKEND
+
 </div>
 
 </div>
@@ -1355,32 +1995,158 @@ GitHub Pages · BACKEND
 </footer>
 
 
-<button id="top">↑</button>
+<!-- =========================
+     BACKEND EXPERIMENT MODAL
+========================= -->
 
+<div
+class="modal-overlay"
+id="backendModal"
+aria-hidden="true">
+
+<div
+class="modal"
+role="dialog"
+aria-modal="true"
+aria-labelledby="modalTitle">
+
+
+<button
+class="modal-close"
+id="modalClose"
+aria-label="Close">
+
+×
+
+</button>
+
+
+<div class="backend-icon">
+⚙
+</div>
+
+
+<div class="modal-label">
+SERVER-SIDE EXPERIMENT
+</div>
+
+
+<h2 id="modalTitle">
+Backend Application
+</h2>
+
+
+<p
+class="modal-description"
+id="modalDescription">
+
+This experiment requires a backend server and cannot run
+directly through GitHub Pages.
+
+</p>
+
+
+<div class="modal-note">
+
+<span>ℹ️</span>
+
+<p>
+
+GitHub Pages hosts static websites only. This experiment
+requires server-side execution. You can still inspect the
+complete source code, README and project files on GitHub.
+
+</p>
+
+</div>
+
+
+<div
+class="modal-tech"
+id="modalTech">
+</div>
+
+
+<div class="modal-actions">
+
+<a
+href="#"
+target="_blank"
+id="modalGithub"
+class="github-source">
+
+View Experiment on GitHub ↗
+
+</a>
+
+
+<button
+class="close-secondary"
+id="modalCancel">
+
+Close
+
+</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- BACK TO TOP -->
+
+<button id="top">
+↑
+</button>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
 
 <script>
 
-const menu = document.getElementById("menu");
-const navLinks = document.getElementById("navLinks");
-const progress = document.getElementById("progress");
-const topButton = document.getElementById("top");
+/* NAVIGATION */
+
+const menu =
+    document.getElementById("menu");
+
+const navLinks =
+    document.getElementById("navLinks");
 
 menu.addEventListener("click", () => {
+
     navLinks.classList.toggle("active");
+
 });
 
-document.querySelectorAll(".nav-links a").forEach(link => {
+document
+.querySelectorAll(".nav-links a")
+.forEach(link => {
+
     link.addEventListener("click", () => {
+
         navLinks.classList.remove("active");
+
     });
+
 });
 
-const observer = new IntersectionObserver(entries => {
+
+/* REVEAL ANIMATION */
+
+const observer =
+new IntersectionObserver(entries => {
 
     entries.forEach(entry => {
 
         if(entry.isIntersecting){
+
             entry.target.classList.add("show");
+
         }
 
     });
@@ -1389,9 +2155,24 @@ const observer = new IntersectionObserver(entries => {
     threshold:.1
 });
 
-document.querySelectorAll(".reveal").forEach(element => {
+
+document
+.querySelectorAll(".reveal")
+.forEach(element => {
+
     observer.observe(element);
+
 });
+
+
+/* SCROLL PROGRESS */
+
+const progress =
+    document.getElementById("progress");
+
+const topButton =
+    document.getElementById("top");
+
 
 window.addEventListener("scroll", () => {
 
@@ -1400,26 +2181,192 @@ window.addEventListener("scroll", () => {
         window.innerHeight;
 
     const percentage =
-        max > 0 ? (window.scrollY / max) * 100 : 0;
+        max > 0
+        ? (window.scrollY / max) * 100
+        : 0;
 
-    progress.style.width = percentage + "%";
+    progress.style.width =
+        percentage + "%";
+
 
     if(window.scrollY > 500){
+
         topButton.classList.add("visible");
+
     }else{
+
         topButton.classList.remove("visible");
+
     }
 
 });
 
+
 topButton.addEventListener("click", () => {
 
     window.scrollTo({
+
         top:0,
         behavior:"smooth"
+
     });
 
 });
+
+
+/* =========================
+   BACKEND EXPERIMENT MODAL
+========================= */
+
+const backendModal =
+    document.getElementById("backendModal");
+
+const modalTitle =
+    document.getElementById("modalTitle");
+
+const modalDescription =
+    document.getElementById("modalDescription");
+
+const modalTech =
+    document.getElementById("modalTech");
+
+const modalGithub =
+    document.getElementById("modalGithub");
+
+const modalClose =
+    document.getElementById("modalClose");
+
+const modalCancel =
+    document.getElementById("modalCancel");
+
+
+function openBackendModal(button){
+
+    const title =
+        button.dataset.title;
+
+    const description =
+        button.dataset.description;
+
+    const github =
+        button.dataset.github;
+
+    const technologies =
+        button.dataset.tech
+        .split(",");
+
+
+    modalTitle.textContent =
+        title;
+
+    modalDescription.textContent =
+        description;
+
+    modalGithub.href =
+        github;
+
+
+    modalTech.innerHTML = "";
+
+
+    technologies.forEach(technology => {
+
+        const tag =
+            document.createElement("span");
+
+        tag.textContent =
+            technology.trim();
+
+        modalTech.appendChild(tag);
+
+    });
+
+
+    backendModal.classList.add("active");
+
+    backendModal.setAttribute(
+        "aria-hidden",
+        "false"
+    );
+
+    document.body.classList.add(
+        "modal-open"
+    );
+
+}
+
+
+function closeBackendModal(){
+
+    backendModal.classList.remove(
+        "active"
+    );
+
+    backendModal.setAttribute(
+        "aria-hidden",
+        "true"
+    );
+
+    document.body.classList.remove(
+        "modal-open"
+    );
+
+}
+
+
+document
+.querySelectorAll(".backend-lab")
+.forEach(button => {
+
+    button.addEventListener(
+        "click",
+        () => openBackendModal(button)
+    );
+
+});
+
+
+modalClose.addEventListener(
+    "click",
+    closeBackendModal
+);
+
+
+modalCancel.addEventListener(
+    "click",
+    closeBackendModal
+);
+
+
+backendModal.addEventListener(
+    "click",
+    event => {
+
+        if(event.target === backendModal){
+
+            closeBackendModal();
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if(
+            event.key === "Escape" &&
+            backendModal.classList.contains("active")
+        ){
+
+            closeBackendModal();
+
+        }
+
+    }
+);
 
 </script>
 
