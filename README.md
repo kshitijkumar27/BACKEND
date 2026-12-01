@@ -7,7 +7,15 @@ This repository contains my **Backend Development coursework**, including assign
 ## 👨‍💻 Student Details
 
 **Name:** Kshitij Kumar  
-**SAP ID:** 590011593  
+**SAP ID:** 590011593
+
+---
+
+# 🌐 Live Website
+
+## 🚀 [Open My BACKEND Website](https://kshitijkumar27.github.io/BACKEND/)
+
+The live website provides an interactive overview of my assignments, laboratory experiments, projects, and technologies.
 
 ---
 
@@ -17,13 +25,13 @@ This repository contains my **Backend Development coursework**, including assign
 
 📁 **[Open Assignment 1](./assignments/assignment1)**
 
-A frontend Notes / Todo application using HTML, CSS, JavaScript, and browser `localStorage`.
+A Notes / Todo application developed using frontend technologies with browser `localStorage` for persistence.
 
 ### Features
 
-- Add notes
+- Add new notes
 - Display saved notes
-- Edit notes
+- Edit existing notes
 - Delete notes
 - Persistent storage using `localStorage`
 - Creation and update timestamps
@@ -46,7 +54,7 @@ Database assignment demonstrating PostgreSQL and relational database concepts.
 
 📁 **[Open Assignment 3](./assignments/backend_presentation_assignment3)**
 
-Presentation and supporting material covering messaging and communication in microservices.
+Presentation and supporting material covering communication and messaging in microservices.
 
 ### Topics
 
@@ -56,7 +64,7 @@ Presentation and supporting material covering messaging and communication in mic
 - Asynchronous Messaging
 - Eventual Consistency
 
-**Technologies / Concepts:** `RabbitMQ` `Kafka` `Microservices`
+**Concepts:** `RabbitMQ` `Kafka` `Microservices`
 
 ---
 
@@ -74,7 +82,7 @@ Initial web and backend development laboratory work.
 
 📁 **[Open Experiment 2](./LAB/LABexp2)**
 
-Create web pages demonstrating different types and features of CSS.
+Web pages demonstrating different types and features of CSS.
 
 ### Topics
 
@@ -99,7 +107,7 @@ Create web pages demonstrating different types and features of CSS.
 
 📁 **[Open Experiment 3](./LAB/LABexp3)**
 
-Responsive webpage developed from scratch using HTML and CSS.
+Responsive webpage created using HTML5 and CSS3 without external frameworks.
 
 ### Topics
 
@@ -130,7 +138,6 @@ Responsive web development using CSS frameworks and responsive utility classes.
 - Responsive Breakpoints
 - Flexbox
 - Grid
-- Responsive Components
 - Hover Effects
 - Transitions
 
@@ -146,7 +153,7 @@ JavaScript programs demonstrating fundamental programming and data manipulation 
 
 ### Topics
 
-- Arrays
+- JavaScript Arrays
 - Objects
 - Functions
 - String Methods
@@ -274,10 +281,12 @@ Backend and database laboratory work.
 
 📁 **[Open Experiment 15](./LAB/labexp15)**
 
-A To-Do application using the Django web framework and SQLite database.
+A To-Do application developed using the Django web framework and SQLite database.
 
 ### Topics
 
+- Python
+- Django
 - Django Project Structure
 - `manage.py`
 - Django Management Commands
@@ -297,7 +306,7 @@ A To-Do application using the Django web framework and SQLite database.
 
 📁 **[Open Docker Notes App](./notesDockerFinal)**
 
-Dockerized Notes application demonstrating application containerization and persistent data.
+Dockerized Notes application demonstrating application containerization and persistent application data.
 
 ### Topics
 
@@ -323,31 +332,38 @@ Content Management System laboratory project containing backend application logi
 
 📁 **[Open THEORY](./THEORY)**
 
-Contains classroom programs, backend development practice, framework exercises, API work, databases, Docker exercises, and other learning material.
+Contains classroom programs, backend development practice, framework exercises, APIs, databases, Docker exercises, and additional learning material.
 
 ---
 
 # 🛠️ Technology Stack
 
 ### Frontend
+
 `HTML5` • `CSS3` • `JavaScript` • `Bootstrap` • `Tailwind CSS`
 
 ### JavaScript Backend
+
 `Node.js` • `Express.js` • `EJS`
 
 ### Python Backend
+
 `Python` • `Flask` • `Django`
 
 ### Databases
+
 `MongoDB` • `Mongoose` • `PostgreSQL` • `SQLite`
 
-### Web & API
+### Web & API Technologies
+
 `AJAX` • `Fetch API` • `JSON` • `XML` • `jQuery` • `REST APIs`
 
-### Messaging
+### Messaging & Microservices
+
 `RabbitMQ` • `Apache Kafka`
 
-### DevOps & Tools
+### DevOps & Development Tools
+
 `Docker` • `Git` • `GitHub` • `VS Code`
 
 ---
@@ -379,18 +395,28 @@ BACKEND/
 ├── notesDockerFinal/
 ├── THEORY/
 │
-├── portfolio.html
+├── index.html
 ├── README.md
 └── .gitignore
 ```
 
 ---
 
-# 🌐 Portfolio
+# 🌐 Portfolio Website
 
-A dedicated portfolio page provides a visual overview of the repository and coursework.
+The repository includes a complete interactive website presenting my BACKEND coursework.
 
-### ➜ [Open BACKEND Portfolio](./portfolio.html)
+### 🚀 [Open Live BACKEND Website](https://kshitijkumar27.github.io/BACKEND/)
+
+The website includes:
+
+- Assignments
+- Laboratory experiments
+- Docker project
+- CMS Lab
+- Theory and practice
+- Technology stack
+- Direct links to repository folders
 
 ---
 
@@ -400,7 +426,7 @@ A dedicated portfolio page provides a visual overview of the repository and cour
 - 📝 Individual experiment documentation
 - 🎨 Responsive web development
 - ⚡ Modern JavaScript and ES6
-- 🔄 AJAX and asynchronous data exchange
+- 🔄 AJAX and asynchronous communication
 - 🟢 Node.js and Express.js
 - 🍃 MongoDB and Mongoose
 - 🐘 PostgreSQL
@@ -409,6 +435,7 @@ A dedicated portfolio page provides a visual overview of the repository and cour
 - 🐳 Docker containerization
 - 📨 RabbitMQ and Kafka concepts
 - 🔧 Git and GitHub version control
+- 🌐 Live GitHub Pages website
 
 ---
 
@@ -416,6 +443,10 @@ A dedicated portfolio page provides a visual overview of the repository and cour
 
 ## Kshitij Kumar
 
-**SAP ID: 590011593**
+**SAP ID:** 590011593
 
-**BACKEND**
+### BACKEND
+
+🌐 **[Visit Live Website](https://kshitijkumar27.github.io/BACKEND/)**
+
+💻 **[View GitHub Repository](https://github.com/kshitijkumar27/BACKEND)**
