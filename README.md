@@ -1,11 +1,18 @@
 # Backend Development
 
-This repository contains my Backend Development laboratory experiments, assignments, theory work, database exercises, APIs, and backend projects.
+This repository contains my Backend Development labs, assignments, presentations, projects, theory work, APIs, and database exercises.
 
 ## Assignments
 
 - [Assignment 1 - Notes App](./assignment1/notes-app)
 - [Assignment 2 - PostgreSQL](./assignment2/postgresql)
+- [Assignment 3 - Microservices Messaging](./backend_presentation_assignment3)
+
+## Assignment 3 - Microservices Messaging
+
+[Open Assignment 3 Folder](./backend_presentation_assignment3)
+
+This assignment contains the Microservices Messaging presentation and speaker notes covering RabbitMQ, Kafka, microservices communication, and eventual consistency.
 
 ## Lab Experiments
 
