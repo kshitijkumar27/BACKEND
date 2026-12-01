@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BACKEND | Kshitij Kumar</title>
+
+<style>
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+    background:#070b14;
+    color:#f8fafc;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#2563eb;
+    filter:blur(190px);
+    opacity:.12;
+    top:-200px;
+    left:-200px;
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#7c3aed;
+    filter:blur(190px);
+    opacity:.12;
+    right:-200px;
+    bottom:-200px;
+    z-index:-1;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    width:min(1150px,90%);
+    margin:auto;
+}
+
+section{
+    padding:100px 0;
+}
+
+.section-label{
+    color:#60a5fa;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:12px;
+    font-weight:800;
+    margin-bottom:12px;
+}
+
+.section-title{
+    font-size:clamp(32px,5vw,50px);
+    margin-bottom:15px;
+}
+
+.section-description{
+    color:#94a3b8;
+    line-height:1.8;
+    max-width:700px;
+    margin-bottom:45px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav{
+    height:75px;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    background:rgba(7,11,20,.75);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.nav-container{
+    width:min(1150px,90%);
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#60a5fa;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+.nav-links a{
+    color:#94a3b8;
+    font-size:14px;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:white;
+}
+
+.menu-btn{
+    display:none;
+    border:0;
+    background:none;
+    color:white;
+    font-size:27px;
+    cursor:pointer;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:100px;
+}
+
+.hero-content{
+    max-width:950px;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    border:1px solid rgba(96,165,250,.3);
+    background:rgba(37,99,235,.08);
+    color:#93c5fd;
+    padding:9px 15px;
+    border-radius:100px;
+    font-size:13px;
+    margin-bottom:30px;
+}
+
+.dot{
+    width:8px;
+    height:8px;
+    background:#22c55e;
+    border-radius:50%;
+    box-shadow:0 0 12px #22c55e;
+}
+
+.hero h1{
+    font-size:clamp(75px,14vw,155px);
+    line-height:.83;
+    letter-spacing:-7px;
+    font-weight:900;
+    background:linear-gradient(135deg,#fff 30%,#60a5fa 65%,#8b5cf6);
+    -webkit-background-clip:text;
+    color:transparent;
+    margin-bottom:40px;
+}
+
+.student{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px 40px;
+    margin-bottom:30px;
+}
+
+.student strong{
+    font-size:24px;
+}
+
+.student span{
+    color:#94a3b8;
+}
+
+.hero-text{
+    color:#94a3b8;
+    max-width:670px;
+    font-size:18px;
+    line-height:1.8;
+}
+
+.hero-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:35px;
+}
+
+.btn{
+    padding:14px 22px;
+    border-radius:10px;
+    font-weight:700;
+    font-size:14px;
+    transition:.3s;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+}
+
+.btn-primary{
+    background:#2563eb;
+    color:white;
+}
+
+.btn-primary:hover{
+    background:#3b82f6;
+    transform:translateY(-3px);
+    box-shadow:0 15px 35px rgba(37,99,235,.25);
+}
+
+.btn-secondary{
+    border:1px solid #263244;
+    background:#101725;
+}
+
+.btn-secondary:hover{
+    border-color:#60a5fa;
+    transform:translateY(-3px);
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border:1px solid #1e293b;
+    background:#0d1421;
+    border-radius:18px;
+    overflow:hidden;
+}
+
+.stat{
+    padding:30px;
+    text-align:center;
+    border-right:1px solid #1e293b;
+}
+
+.stat:last-child{
+    border-right:0;
+}
+
+.stat h3{
+    font-size:35px;
+    color:#60a5fa;
+}
+
+.stat p{
+    color:#94a3b8;
+    font-size:13px;
+    margin-top:6px;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.card{
+    background:linear-gradient(145deg,#101827,#0b111d);
+    border:1px solid #1e293b;
+    border-radius:18px;
+    padding:28px;
+    transition:.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    width:120px;
+    height:120px;
+    background:#2563eb;
+    filter:blur(80px);
+    opacity:0;
+    right:-40px;
+    top:-40px;
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+    border-color:#334b70;
+    box-shadow:0 25px 50px rgba(0,0,0,.25);
+}
+
+.card:hover::before{
+    opacity:.2;
+}
+
+.card-icon{
+    width:48px;
+    height:48px;
+    display:grid;
+    place-items:center;
+    background:#172033;
+    border:1px solid #263653;
+    border-radius:12px;
+    font-size:23px;
+    margin-bottom:22px;
+}
+
+.card h3{
+    margin-bottom:10px;
+    font-size:19px;
+}
+
+.card p{
+    color:#94a3b8;
+    line-height:1.7;
+    font-size:14px;
+    min-height:70px;
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin:20px 0;
+}
+
+.tag{
+    background:#172033;
+    color:#93c5fd;
+    padding:5px 9px;
+    border-radius:6px;
+    font-size:11px;
+}
+
+.open{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    color:#60a5fa;
+    font-size:13px;
+    font-weight:700;
+}
+
+.open:hover{
+    color:white;
+}
+
+/* =========================
+   SKILLS
+========================= */
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.skill{
+    background:#0d1421;
+    border:1px solid #1e293b;
+    padding:13px 18px;
+    border-radius:10px;
+    color:#cbd5e1;
+    transition:.3s;
+}
+
+.skill:hover{
+    border-color:#3b82f6;
+    color:white;
+    transform:translateY(-3px);
+}
+
+/* =========================
+   LABS
+========================= */
+
+.lab-list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.lab{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#0d1421;
+    border:1px solid #1e293b;
+    padding:18px 20px;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.lab:hover{
+    border-color:#3b82f6;
+    transform:translateX(5px);
+}
+
+.lab span:last-child{
+    color:#60a5fa;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-box{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:60px;
+    align-items:center;
+    padding:50px;
+    border:1px solid #1e293b;
+    border-radius:24px;
+    background:#0d1421;
+}
+
+.about-box p{
+    color:#94a3b8;
+    line-height:1.9;
+}
+
+.identity{
+    background:#111a2a;
+    padding:28px;
+    border-radius:15px;
+    border:1px solid #22304a;
+}
+
+.identity-row{
+    padding:13px 0;
+    border-bottom:1px solid #1e293b;
+}
+
+.identity-row:last-child{
+    border:0;
+}
+
+.identity small{
+    display:block;
+    color:#64748b;
+    margin-bottom:5px;
+}
+
+.identity strong{
+    color:#e2e8f0;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    border-top:1px solid #1e293b;
+    padding:35px 0;
+    color:#64748b;
+}
+
+.footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+footer strong{
+    color:white;
+}
+
+/* =========================
+   SCROLL ANIMATION
+========================= */
+
+.reveal{
+    opacity:0;
+    transform:translateY(30px);
+    transition:.7s ease;
+}
+
+.reveal.visible{
+    opacity:1;
+    transform:none;
+}
+
+#topBtn{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:45px;
+    height:45px;
+    border:0;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+}
+
+#topBtn.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .stat:nth-child(2){
+        border-right:0;
+    }
+
+    .stat:nth-child(-n+2){
+        border-bottom:1px solid #1e293b;
+    }
+
+    .about-box{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:650px){
+    section{
+        padding:75px 0;
+    }
+
+    .hero h1{
+        letter-spacing:-4px;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:75px;
+        left:0;
+        width:100%;
+        padding:25px 5%;
+        background:#090e18;
+        flex-direction:column;
+        display:none;
+        border-bottom:1px solid #1e293b;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .grid,
+    .lab-list{
+        grid-template-columns:1fr;
+    }
+
+    .about-box{
+        padding:28px;
+    }
+
+    .footer{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="nav-container">
+        <a class="logo" href="#home">BACK<span>END</span></a>
+
+        <button class="menu-btn" id="menuBtn">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#assignments">Assignments</a></li>
+            <li><a href="#labs">Labs</a></li>
+            <li><a href="#skills">Technologies</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+<div class="container">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            <span class="dot"></span>
+            Backend Coursework Repository
+        </div>
+
+        <h1>BACKEND</h1>
+
+        <div class="student">
+            <div>
+                <span>Student</span><br>
+                <strong>Kshitij Kumar</strong>
+            </div>
+
+            <div>
+                <span>SAP ID</span><br>
+                <strong>590011593</strong>
+            </div>
+        </div>
+
+        <p class="hero-text">
+            A collection of backend assignments, laboratory experiments,
+            database work, APIs, frameworks, Docker exercises and
+            microservices concepts completed during my coursework.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#assignments" class="btn btn-primary">
+                Explore Work ↓
+            </a>
+
+            <a href="https://github.com/kshitijkumar27/BACKEND"
+               target="_blank"
+               class="btn btn-secondary">
+                GitHub ↗
+            </a>
+        </div>
+
+    </div>
+</div>
+</header>
+
+
+<!-- STATS -->
+
+<section style="padding-top:0">
+<div class="container">
+
+    <div class="stats reveal">
+
+        <div class="stat">
+            <h3>3</h3>
+            <p>Assignments</p>
+        </div>
+
+        <div class="stat">
+            <h3>10+</h3>
+            <p>Lab Experiments</p>
+        </div>
+
+        <div class="stat">
+            <h3>10+</h3>
+            <p>Technologies</p>
+        </div>
+
+        <div class="stat">
+            <h3>1</h3>
+            <p>Repository</p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- ASSIGNMENTS -->
+
+<section id="assignments">
+<div class="container">
+
+    <div class="section-label">Featured Work</div>
+    <h2 class="section-title">Assignments</h2>
+
+    <p class="section-description">
+        Major assignments covering frontend persistence, databases,
+        backend architecture and microservices communication.
+    </p>
+
+    <div class="grid">
+
+        <article class="card reveal">
+            <div class="card-icon">📝</div>
+
+            <h3>Notes App</h3>
+
+            <p>
+                A functional notes application with persistent browser
+                storage and note management functionality.
+            </p>
+
+            <div class="tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+            </div>
+
+            <a class="open"
+               href="./assignment1/notes-app/">
+                Open Assignment →
+            </a>
+        </article>
+
+
+        <article class="card reveal">
+            <div class="card-icon">🐘</div>
+
+            <h3>PostgreSQL</h3>
+
+            <p>
+                Database assignment demonstrating relational database
+                operations and PostgreSQL concepts.
+            </p>
+
+            <div class="tags">
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Database</span>
+            </div>
+
+            <a class="open"
+               href="./assignment2/postgresql/">
+                Open Assignment →
+            </a>
+        </article>
+
+
+        <article class="card reveal">
+            <div class="card-icon">⚡</div>
+
+            <h3>Microservices Messaging</h3>
+
+            <p>
+                Presentation covering RabbitMQ, Kafka, messaging,
+                asynchronous communication and eventual consistency.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Kafka</span>
+                <span class="tag">RabbitMQ</span>
+                <span class="tag">Microservices</span>
+            </div>
+
+            <a class="open"
+               href="./backend_presentation_assignment3/">
+                Open Assignment →
+            </a>
+        </article>
+
+    </div>
+</div>
+</section>
+
+
+<!-- LABS -->
+
+<section id="labs">
+<div class="container">
+
+    <div class="section-label">Coursework</div>
+    <h2 class="section-title">Lab Experiments</h2>
+
+    <p class="section-description">
+        Laboratory exercises completed while learning backend,
+        database and web development technologies.
+    </p>
+
+    <div class="lab-list reveal">
+
+        <a class="lab" href="./LAB/EXP1/">
+            <span>LAB / EXP1</span>
+            <span>→</span>
+        </a>
+
+        <a class="lab" href="./LABexp1/">
+            <span>Lab Experiment 1</span>
+            <span>→</span>
+        </a>
+
+        <a class="lab" href="./LABexp2/">
+            <span>Lab Experiment 2</span>
+            <span>→</span>
+        </a>
+
+        <a class="lab" href="./LABexp3/">
+            <span>Lab Experiment 3</span>
+            <span>→</span>
+        </a>
+
+        <a class="lab" href="./LABexp4/">
+            <span>Lab Experiment 4</span>
+            <span>→</span>
+        </a>
+
+        <a class="lab" href="./LABexp5/">
+            <span>Lab Experiment 5</span>
+            <span>→</span>
+        </a>
+
+        <a class="lab" href="./LABexp12a/">
+            <span>Lab Experiment 12A</span>
+            <span>→</span>
+        </a>
+
+        <a class="lab" href="./LABexp13a/">
+            <span>Lab Experiment 13A</span>
+            <span>→</span>
+        </a>
+
+        <a class="lab" href="./LABexp14/">
+            <span>Lab Experiment 14</span>
+            <span>→</span>
+        </a>
+
+        <a class="lab" href="./labexp15/django_todo_app/">
+            <span>Lab Experiment 15 — Django</span>
+            <span>→</span>
+        </a>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- OTHER PROJECTS -->
+
+<section>
+<div class="container">
+
+    <div class="section-label">More Work</div>
+    <h2 class="section-title">Projects & Theory</h2>
+
+    <div class="grid">
+
+        <article class="card reveal">
+            <div class="card-icon">🌐</div>
+
+            <h3>CMS Lab</h3>
+
+            <p>
+                Content management system backend work with templates,
+                application logic and styling.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Backend</span>
+                <span class="tag">Templates</span>
+            </div>
+
+            <a href="./cms-lab/" class="open">
+                Open CMS Lab →
+            </a>
+        </article>
+
+
+        <article class="card reveal">
+            <div class="card-icon">📚</div>
+
+            <h3>Theory & Practice</h3>
+
+            <p>
+                Classroom code, backend framework exercises,
+                Docker practice and additional learning material.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Flask</span>
+                <span class="tag">Django</span>
+                <span class="tag">Docker</span>
+            </div>
+
+            <a href="./THEORY/" class="open">
+                Open Theory →
+            </a>
+        </article>
+
+
+        <article class="card reveal">
+            <div class="card-icon">💻</div>
+
+            <h3>GitHub Repository</h3>
+
+            <p>
+                Browse the complete source code, assignments,
+                experiments and commit history on GitHub.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Git</span>
+                <span class="tag">GitHub</span>
+            </div>
+
+            <a href="https://github.com/kshitijkumar27/BACKEND"
+               target="_blank"
+               class="open">
+                View Repository ↗
+            </a>
+        </article>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- TECHNOLOGIES -->
+
+<section id="skills">
+<div class="container">
+
+    <div class="section-label">Technology Stack</div>
+    <h2 class="section-title">Technologies</h2>
+
+    <p class="section-description">
+        Technologies and tools used throughout the assignments,
+        laboratories and backend exercises.
+    </p>
+
+    <div class="skills reveal">
+        <span class="skill">HTML5</span>
+        <span class="skill">CSS3</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">Python</span>
+        <span class="skill">Flask</span>
+        <span class="skill">Django</span>
+        <span class="skill">Node.js</span>
+        <span class="skill">Express.js</span>
+        <span class="skill">MongoDB</span>
+        <span class="skill">PostgreSQL</span>
+        <span class="skill">Docker</span>
+        <span class="skill">Git</span>
+        <span class="skill">GitHub</span>
+        <span class="skill">RabbitMQ</span>
+        <span class="skill">Kafka</span>
+    </div>
+
+</div>
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+    <div class="about-box reveal">
+
+        <div>
+            <div class="section-label">About</div>
+
+            <h2 class="section-title">
+                Kshitij Kumar
+            </h2>
+
+            <p>
+                This page provides a single organized view of my BACKEND
+                coursework. It brings together assignments, laboratory
+                experiments, database exercises, backend frameworks,
+                microservices concepts and development tools in one place.
+            </p>
+
+            <br>
+
+            <p>
+                Each project and experiment can be accessed directly
+                through the links provided on this page.
+            </p>
+        </div>
+
+        <div class="identity">
+
+            <div class="identity-row">
+                <small>Name</small>
+                <strong>Kshitij Kumar</strong>
+            </div>
+
+            <div class="identity-row">
+                <small>SAP ID</small>
+                <strong>590011593</strong>
+            </div>
+
+            <div class="identity-row">
+                <small>Repository</small>
+                <strong>BACKEND</strong>
+            </div>
+
+            <div class="identity-row">
+                <small>Platform</small>
+                <strong>GitHub</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container footer">
+
+    <div>
+        <strong>BACKEND</strong><br>
+        Kshitij Kumar · 590011593
+    </div>
+
+    <div>
+        Built for Backend Coursework
+    </div>
+
+</div>
+</footer>
+
+
+<button id="topBtn" title="Back to top">↑</button>
+
+
+<script>
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+    });
+});
+
+
+/* SCROLL REVEAL */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+            entry.target.classList.add("visible");
+        }
+
+    });
+
+},{
+    threshold:0.12
+});
+
+revealElements.forEach(element => {
+    observer.observe(element);
+});
+
+
+/* BACK TO TOP */
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+
+    if(window.scrollY > 500){
+        topBtn.classList.add("show");
+    }else{
+        topBtn.classList.remove("show");
+    }
+
+});
+
+topBtn.addEventListener("click", () => {
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+});
+
+</script>
+
+</body>
+</html>
