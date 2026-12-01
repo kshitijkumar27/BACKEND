@@ -1,0 +1,265 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: Arial, sans-serif;
+
+    background-color: #f4f6f8;
+    color: #222;
+
+    transition: 0.3s;
+}
+
+
+/* Main container */
+
+.container {
+    width: 90%;
+    max-width: 800px;
+
+    margin: 50px auto;
+}
+
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 30px;
+}
+
+h1 {
+    margin: 0;
+}
+
+.subtitle {
+    color: #777;
+    margin-top: 8px;
+}
+
+
+/* Input section */
+
+.add-section {
+    display: flex;
+    gap: 10px;
+
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    font-size: 16px;
+}
+
+input:focus {
+    outline: 2px solid #4c7cff;
+}
+
+
+/* Buttons */
+
+button,
+.import-btn {
+    border: none;
+    border-radius: 8px;
+
+    padding: 12px 18px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    background-color: #4c7cff;
+    color: white;
+}
+
+button:hover,
+.import-btn:hover {
+    opacity: 0.85;
+}
+
+
+/* Search */
+
+.search-section {
+    margin-bottom: 15px;
+}
+
+
+/* Filters */
+
+.filters {
+    display: flex;
+    gap: 10px;
+
+    margin-bottom: 25px;
+}
+
+.filter-btn {
+    background-color: #ddd;
+    color: #333;
+}
+
+.filter-btn.active {
+    background-color: #4c7cff;
+    color: white;
+}
+
+
+/* Note card */
+
+.note-card {
+    background-color: white;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    margin-bottom: 15px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.note-text {
+    font-size: 17px;
+
+    margin-top: 0;
+
+    word-break: break-word;
+}
+
+
+/* Completed note */
+
+.note-card.completed .note-text {
+    text-decoration: line-through;
+    color: #888;
+}
+
+
+/* Date */
+
+.note-date {
+    color: #888;
+
+    font-size: 12px;
+
+    margin-bottom: 15px;
+}
+
+
+/* Actions */
+
+.note-actions {
+    display: flex;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+}
+
+.complete-btn {
+    background-color: #28a745;
+}
+
+.edit-btn {
+    background-color: #f0ad4e;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+}
+
+
+/* Empty message */
+
+.empty-message {
+    text-align: center;
+
+    padding: 40px;
+
+    color: #888;
+}
+
+
+/* Import Export */
+
+.data-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 30px;
+}
+
+
+/* DARK MODE */
+
+body.dark {
+    background-color: #15171c;
+    color: #eee;
+}
+
+body.dark .note-card {
+    background-color: #24272e;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+body.dark input {
+    background-color: #24272e;
+    color: white;
+
+    border-color: #555;
+}
+
+body.dark .subtitle {
+    color: #aaa;
+}
+
+body.dark .filter-btn {
+    background-color: #444;
+    color: white;
+}
+
+body.dark .filter-btn.active {
+    background-color: #4c7cff;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    .add-section {
+        flex-direction: column;
+    }
+
+    .filters {
+        flex-wrap: wrap;
+    }
+}
